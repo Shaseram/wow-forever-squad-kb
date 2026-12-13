@@ -1,0 +1,13 @@
+# Personal local config & character exports (never commit your WoW account ID or personal paths)
+config.local.json
+local/
+character/
+roster/squad.json
+roster/squad.md
+.atl/
+
+# Python cache
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

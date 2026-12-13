@@ -1,0 +1,1762 @@
+{
+  "syncedAt": "2026-12-13 03:35:50",
+  "source": "https://sixtysim.com/?fight=bench3",
+  "dps": [
+    {
+      "build": "subtlety",
+      "dps": 1236.801089481956,
+      "tps": 869.8141268403833,
+      "hps": 57.17078142222164,
+      "dtps": 2.8761830557884216,
+      "role": null,
+      "cleaveDps": 1252.4811275929767
+    },
+    {
+      "build": "combat_swords",
+      "dps": 1200.8068581345574,
+      "tps": 844.2336737373573,
+      "hps": 71.89347454999863,
+      "dtps": 2.943106504320954,
+      "role": null,
+      "cleaveDps": 1345.6285889703436
+    },
+    {
+      "build": "survival_weave",
+      "dps": 1187.0639505179802,
+      "tps": 1213.422450862824,
+      "hps": 16.179707777777768,
+      "dtps": 11.718158964690467,
+      "role": null,
+      "cleaveDps": 1721.683412049967
+    },
+    {
+      "build": "mutilate",
+      "dps": 1141.6668802834897,
+      "tps": 802.1907454559195,
+      "hps": 63.24520666666576,
+      "dtps": 2.756336887983956,
+      "role": null,
+      "cleaveDps": 1144.901083748238
+    },
+    {
+      "build": "enhancement",
+      "dps": 1122.7685873086864,
+      "tps": 1132.6142754785692,
+      "hps": 23.182914444444485,
+      "dtps": 11.875616493703877,
+      "role": null,
+      "cleaveDps": 1555.6990654500457
+    },
+    {
+      "build": "fury",
+      "dps": 1116.9214581808235,
+      "tps": 955.3224565245146,
+      "hps": 70.1227691888875,
+      "dtps": 3.356035168562632,
+      "role": null,
+      "cleaveDps": 1488.7363500485067
+    },
+    {
+      "build": "fury_2h",
+      "dps": 1088.9935129048347,
+      "tps": 913.9711676573027,
+      "hps": 60.364201200000025,
+      "dtps": 3.313184571605888,
+      "role": null,
+      "cleaveDps": 1371.5180204743608
+    },
+    {
+      "build": "fire",
+      "dps": 1084.084689966318,
+      "tps": 1055.5185615733928,
+      "hps": 19.293035666666572,
+      "dtps": 6.4017377946334975,
+      "role": null,
+      "cleaveDps": 1485.696558532991
+    },
+    {
+      "build": "survival_melee",
+      "dps": 1078.773845688471,
+      "tps": 857.9230887180096,
+      "hps": 48.12479777777755,
+      "dtps": 11.55295602891984,
+      "role": null,
+      "cleaveDps": 1279.224010969982
+    },
+    {
+      "build": "marksmanship",
+      "dps": 1077.0324721539866,
+      "tps": 957.2862638901959,
+      "hps": 0,
+      "dtps": 9.120258916468085,
+      "role": null,
+      "cleaveDps": 1464.332624029873
+    },
+    {
+      "build": "feral",
+      "dps": 1068.2855069004283,
+      "tps": 775.8820233760304,
+      "hps": 48.74489666666658,
+      "dtps": 9.226352012424428,
+      "role": null,
+      "cleaveDps": 1072.1300149865497
+    },
+    {
+      "build": "demonology",
+      "dps": 1065.0121993793023,
+      "tps": 876.8779163605873,
+      "hps": 0,
+      "dtps": 11.185767529232917,
+      "role": null,
+      "cleaveDps": 1322.7260880715048
+    },
+    {
+      "build": "marksmanship_lone_wolf",
+      "dps": 1059.7533249998269,
+      "tps": 1076.3039506957557,
+      "hps": 0,
+      "dtps": 10.24737550117005,
+      "role": null,
+      "cleaveDps": 1470.530249674547
+    },
+    {
+      "build": "arms",
+      "dps": 1052.5283135701457,
+      "tps": 858.6667477477332,
+      "hps": 56.24390236666725,
+      "dtps": 2.9665172669328568,
+      "role": null,
+      "cleaveDps": 1366.8613810120476
+    },
+    {
+      "build": "retribution_classic",
+      "dps": 1047.478101652071,
+      "tps": 845.471954767086,
+      "hps": 28.319131388888774,
+      "dtps": 12.00975119908155,
+      "role": null,
+      "cleaveDps": 1324.2338339712446
+    },
+    {
+      "build": "frostfire",
+      "dps": 1034.9711756062595,
+      "tps": 1042.4451750472047,
+      "hps": 17.43435566666623,
+      "dtps": 4.275687317216969,
+      "role": null,
+      "cleaveDps": 1475.5791444120093
+    },
+    {
+      "build": "beast_mastery",
+      "dps": 1031.73731208535,
+      "tps": 703.5966598663886,
+      "hps": 0,
+      "dtps": 5.277417005173393,
+      "role": null,
+      "cleaveDps": 1381.7387815479833
+    },
+    {
+      "build": "arcane",
+      "dps": 1030.8721798187746,
+      "tps": 900.6801478484491,
+      "hps": 0,
+      "dtps": 5.267871688828506,
+      "role": null,
+      "cleaveDps": 1342.1641254446322
+    },
+    {
+      "build": "destruction_succubus",
+      "dps": 1025.7217120143096,
+      "tps": 817.9821752459475,
+      "hps": 19.91677440000007,
+      "dtps": 10.219512877102133,
+      "role": null,
+      "cleaveDps": 1401.377011340783
+    },
+    {
+      "build": "retribution",
+      "dps": 1003.9088473048366,
+      "tps": 814.8712846632517,
+      "hps": 40.33709601111106,
+      "dtps": 12.062632956756518,
+      "role": null,
+      "cleaveDps": 1322.9929203091542
+    },
+    {
+      "build": "elemental",
+      "dps": 993.3492553739626,
+      "tps": 846.6516357834187,
+      "hps": 0,
+      "dtps": 9.004672485785175,
+      "role": null,
+      "cleaveDps": 1737.8783487725996
+    },
+    {
+      "build": "shockadin",
+      "dps": 991.4628302054282,
+      "tps": 803.2295091903289,
+      "hps": 25.97106991111102,
+      "dtps": 10.577711301810007,
+      "role": null,
+      "cleaveDps": 1322.5781652957162
+    },
+    {
+      "build": "destruction",
+      "dps": 984.8918670330099,
+      "tps": 825.5718026489436,
+      "hps": 21.551977299999553,
+      "dtps": 11.656714843975118,
+      "role": null,
+      "cleaveDps": 1351.4840974646652
+    },
+    {
+      "build": "shadow",
+      "dps": 982.8613831479905,
+      "tps": 734.8686805456787,
+      "hps": 123.52027579818258,
+      "dtps": 10.549624474038664,
+      "role": null,
+      "cleaveDps": 1265.2539218000984
+    },
+    {
+      "build": "affliction",
+      "dps": 981.254250237858,
+      "tps": 765.0209136595159,
+      "hps": 73.30988870911872,
+      "dtps": 8.611547657014064,
+      "role": null,
+      "cleaveDps": 1223.5408411918727
+    },
+    {
+      "build": "frost",
+      "dps": 959.9889937657105,
+      "tps": 680.6334577403375,
+      "hps": 0,
+      "dtps": 0.23010276681297295,
+      "role": null,
+      "cleaveDps": 1302.6372945078408
+    },
+    {
+      "build": "balance",
+      "dps": 927.7295676486688,
+      "tps": 753.8268604370408,
+      "hps": 0,
+      "dtps": 0,
+      "role": null,
+      "cleaveDps": 1254.2631196457028
+    },
+    {
+      "build": "ds_ruin",
+      "dps": 891.0951530783409,
+      "tps": 749.3251850077942,
+      "hps": 20.291769199998924,
+      "dtps": 9.882711341600965,
+      "role": null,
+      "cleaveDps": 1196.4736573803327
+    },
+    {
+      "build": "smite",
+      "dps": 690.8279878042699,
+      "tps": 717.1228991188065,
+      "hps": 71.7801974798856,
+      "dtps": 8.54159142237481,
+      "role": null,
+      "cleaveDps": 824.1197247348799
+    }
+  ],
+  "tanks": [
+    {
+      "build": "feral_bear",
+      "dps": 992.3673136604464,
+      "tps": 3027.0160571725,
+      "hps": 36.51819222222237,
+      "dtps": 643.0778484964067,
+      "role": null,
+      "cleaveDps": 1131.977442354922
+    },
+    {
+      "build": "prot_warrior",
+      "dps": 782.3880394267492,
+      "tps": 2603.512914911567,
+      "hps": 64.89122366666656,
+      "dtps": 614.9539632801999,
+      "role": null,
+      "cleaveDps": 1164.2190016546751
+    },
+    {
+      "build": "feral_bear_balanced",
+      "dps": 786.1221364988194,
+      "tps": 2466.2944181413845,
+      "hps": 33.66678111111108,
+      "dtps": 437.9434358338994,
+      "role": null,
+      "cleaveDps": 883.1105023814108
+    },
+    {
+      "build": "prot_warrior_furyprot",
+      "dps": 788.2828150516223,
+      "tps": 2431.8396423866466,
+      "hps": 56.811270011111,
+      "dtps": 645.1938003709076,
+      "role": null,
+      "cleaveDps": 1326.532352936873
+    },
+    {
+      "build": "prot_paladin",
+      "dps": 709.1133098842736,
+      "tps": 2165.92395728073,
+      "hps": 47.01393517777781,
+      "dtps": 662.1825968939206,
+      "role": null,
+      "cleaveDps": 1249.7277685241709
+    },
+    {
+      "build": "prot_warrior_balanced",
+      "dps": 559.746616982354,
+      "tps": 1917.4593925222225,
+      "hps": 25.665004444444317,
+      "dtps": 392.3423665774066,
+      "role": null,
+      "cleaveDps": 853.6780185898912
+    },
+    {
+      "build": "feral_bear_mitigation",
+      "dps": 531.3645733273859,
+      "tps": 1689.6343475421968,
+      "hps": 28.890887777777714,
+      "dtps": 347.83446432665716,
+      "role": null,
+      "cleaveDps": 624.7901038457435
+    },
+    {
+      "build": "prot_paladin_balanced",
+      "dps": 502.2110869921634,
+      "tps": 1595.547644769299,
+      "hps": 53.44842811111129,
+      "dtps": 420.01884809018054,
+      "role": null,
+      "cleaveDps": 857.7306124941439
+    },
+    {
+      "build": "prot_warrior_mitigation",
+      "dps": 417.62927890588816,
+      "tps": 1477.9433215861668,
+      "hps": 23.264247777777722,
+      "dtps": 331.07550103759246,
+      "role": null,
+      "cleaveDps": 716.6981249291659
+    },
+    {
+      "build": "prot_paladin_mitigation",
+      "dps": 367.72962601661754,
+      "tps": 1183.1965057660957,
+      "hps": 19.709506666666737,
+      "dtps": 269.03978703914294,
+      "role": null,
+      "cleaveDps": 731.2129088930706
+    }
+  ],
+  "healers": [
+    {
+      "build": "resto_druid_party",
+      "dps": 0,
+      "tps": 417.25122413805303,
+      "hps": 1511.1873581820344,
+      "dtps": 9.572891611625538,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "resto_druid",
+      "dps": 0,
+      "tps": 22.752053687698922,
+      "hps": 1253.574165028363,
+      "dtps": 9.619808082396244,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "resto_shaman_party",
+      "dps": 0,
+      "tps": 523.9055504413345,
+      "hps": 1244.591098501312,
+      "dtps": 8.91525060967079,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "resto_shaman",
+      "dps": 0,
+      "tps": 31.811535276668717,
+      "hps": 1184.4241468575703,
+      "dtps": 8.884697799955902,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "holy",
+      "dps": 0,
+      "tps": 31.6445560963674,
+      "hps": 1124.281549136801,
+      "dtps": 8.833008614214322,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "priest_healer_party",
+      "dps": 0,
+      "tps": 271.30253715500254,
+      "hps": 1081.738710889176,
+      "dtps": 8.509162636121971,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "priest_healer",
+      "dps": 0,
+      "tps": 36.379199255864386,
+      "hps": 990.2480604172043,
+      "dtps": 8.488219671329203,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "disc_priest_party",
+      "dps": 0,
+      "tps": 244.86080555512925,
+      "hps": 954.4929665926408,
+      "dtps": 7.5032872517290565,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "holy_party",
+      "dps": 0,
+      "tps": 200.76300918667425,
+      "hps": 913.7321250211771,
+      "dtps": 8.776752713921072,
+      "role": null,
+      "cleaveDps": 0
+    },
+    {
+      "build": "disc_priest",
+      "dps": 0,
+      "tps": 24.626752053711705,
+      "hps": 906.4069172532553,
+      "dtps": 3.378571352219179,
+      "role": null,
+      "cleaveDps": 0
+    }
+  ],
+  "warriorRaces": {
+    "arms": {
+      "metric": "dps",
+      "races": [
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 1052.53,
+          "iterations": 5000,
+          "se": 0.961,
+          "seFrom": "cell",
+          "racialsWorth": 16.71,
+          "racialsWorthSe": 1.356
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 1048.81,
+          "iterations": 5000,
+          "se": 0.938,
+          "seFrom": "cell",
+          "racialsWorth": 11.11,
+          "racialsWorthSe": 1.334
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 1048.44,
+          "iterations": 5000,
+          "se": 0.965,
+          "seFrom": "cell",
+          "racialsWorth": 10.36,
+          "racialsWorthSe": 1.36
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 1047.25,
+          "iterations": 5000,
+          "se": 0.937,
+          "seFrom": "cell",
+          "racialsWorth": 10.82,
+          "racialsWorthSe": 1.339
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 1046.96,
+          "iterations": 5000,
+          "se": 0.953,
+          "seFrom": "cell",
+          "racialsWorth": 8.86,
+          "racialsWorthSe": 1.344
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 1045.81,
+          "iterations": 5000,
+          "se": 0.954,
+          "seFrom": "cell",
+          "racialsWorth": 8.12,
+          "racialsWorthSe": 1.345
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 1039.67,
+          "iterations": 5000,
+          "se": 0.941,
+          "seFrom": "cell",
+          "racialsWorth": 3.34,
+          "racialsWorthSe": 1.335
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 1038.38,
+          "iterations": 5000,
+          "se": 0.958,
+          "seFrom": "cell",
+          "racialsWorth": 0.52,
+          "racialsWorthSe": 1.348
+        },
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 1038.01,
+          "iterations": 5000,
+          "se": 0.956,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 1.352
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 1033.48,
+          "iterations": 5000,
+          "se": 0.959,
+          "seFrom": "cell",
+          "racialsWorth": -5.75,
+          "racialsWorthSe": 1.356
+        }
+      ]
+    },
+    "fury": {
+      "metric": "dps",
+      "races": [
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 1116.92,
+          "iterations": 5000,
+          "se": 0.817,
+          "seFrom": "cell",
+          "racialsWorth": 18.38,
+          "racialsWorthSe": 1.166
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 1112.91,
+          "iterations": 5000,
+          "se": 0.819,
+          "seFrom": "cell",
+          "racialsWorth": 14.45,
+          "racialsWorthSe": 1.147
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 1112.63,
+          "iterations": 5000,
+          "se": 0.836,
+          "seFrom": "cell",
+          "racialsWorth": 13.0,
+          "racialsWorthSe": 1.177
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 1110.87,
+          "iterations": 5000,
+          "se": 0.839,
+          "seFrom": "cell",
+          "racialsWorth": 10.32,
+          "racialsWorthSe": 1.181
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 1110.57,
+          "iterations": 5000,
+          "se": 0.821,
+          "seFrom": "cell",
+          "racialsWorth": 11.94,
+          "racialsWorthSe": 1.149
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 1110.25,
+          "iterations": 5000,
+          "se": 0.809,
+          "seFrom": "cell",
+          "racialsWorth": 13.44,
+          "racialsWorthSe": 1.137
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 1109.82,
+          "iterations": 5000,
+          "se": 0.811,
+          "seFrom": "cell",
+          "racialsWorth": 11.2,
+          "racialsWorthSe": 1.143
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 1108.44,
+          "iterations": 5000,
+          "se": 0.825,
+          "seFrom": "cell",
+          "racialsWorth": 5.86,
+          "racialsWorthSe": 1.171
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 1104.96,
+          "iterations": 5000,
+          "se": 0.802,
+          "seFrom": "cell",
+          "racialsWorth": 7.4,
+          "racialsWorthSe": 1.14
+        },
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 1101.06,
+          "iterations": 5000,
+          "se": 0.831,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 1.175
+        }
+      ]
+    },
+    "fury_2h": {
+      "metric": "dps",
+      "races": [
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 1088.99,
+          "iterations": 5000,
+          "se": 0.914,
+          "seFrom": "cell",
+          "racialsWorth": 18.52,
+          "racialsWorthSe": 1.295
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 1084.73,
+          "iterations": 5000,
+          "se": 0.904,
+          "seFrom": "cell",
+          "racialsWorth": 12.39,
+          "racialsWorthSe": 1.289
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 1083.42,
+          "iterations": 5000,
+          "se": 0.906,
+          "seFrom": "cell",
+          "racialsWorth": 12.21,
+          "racialsWorthSe": 1.29
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 1082.46,
+          "iterations": 5000,
+          "se": 0.934,
+          "seFrom": "cell",
+          "racialsWorth": 9.99,
+          "racialsWorthSe": 1.312
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 1082.24,
+          "iterations": 5000,
+          "se": 0.919,
+          "seFrom": "cell",
+          "racialsWorth": 9.52,
+          "racialsWorthSe": 1.299
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 1081.32,
+          "iterations": 5000,
+          "se": 0.918,
+          "seFrom": "cell",
+          "racialsWorth": 8.9,
+          "racialsWorthSe": 1.296
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 1078.33,
+          "iterations": 5000,
+          "se": 0.902,
+          "seFrom": "cell",
+          "racialsWorth": 7.71,
+          "racialsWorthSe": 1.287
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 1076.23,
+          "iterations": 5000,
+          "se": 0.914,
+          "seFrom": "cell",
+          "racialsWorth": 2.76,
+          "racialsWorthSe": 1.299
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 1075.42,
+          "iterations": 5000,
+          "se": 0.924,
+          "seFrom": "cell",
+          "racialsWorth": 4.2,
+          "racialsWorthSe": 1.305
+        },
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 1072.94,
+          "iterations": 5000,
+          "se": 0.925,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 1.308
+        }
+      ]
+    },
+    "prot_warrior": {
+      "metric": "tps",
+      "races": [
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 2603.51,
+          "iterations": 5000,
+          "se": 1.339,
+          "seFrom": "cell",
+          "racialsWorth": 52.24,
+          "racialsWorthSe": 1.887
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 2581.1,
+          "iterations": 5000,
+          "se": 1.349,
+          "seFrom": "cell",
+          "racialsWorth": 24.17,
+          "racialsWorthSe": 1.894
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 2575.87,
+          "iterations": 5000,
+          "se": 1.337,
+          "seFrom": "cell",
+          "racialsWorth": 28.41,
+          "racialsWorthSe": 1.899
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 2570.62,
+          "iterations": 5000,
+          "se": 1.325,
+          "seFrom": "cell",
+          "racialsWorth": 20.69,
+          "racialsWorthSe": 1.868
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 2567.84,
+          "iterations": 5000,
+          "se": 1.35,
+          "seFrom": "cell",
+          "racialsWorth": 17.43,
+          "racialsWorthSe": 1.907
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 2567.59,
+          "iterations": 5000,
+          "se": 1.358,
+          "seFrom": "cell",
+          "racialsWorth": 14.56,
+          "racialsWorthSe": 1.914
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 2566.68,
+          "iterations": 5000,
+          "se": 1.323,
+          "seFrom": "cell",
+          "racialsWorth": 10.74,
+          "racialsWorthSe": 1.87
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 2563.14,
+          "iterations": 5000,
+          "se": 1.338,
+          "seFrom": "cell",
+          "racialsWorth": 9.5,
+          "racialsWorthSe": 1.904
+        },
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 2559.1,
+          "iterations": 5000,
+          "se": 1.329,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 1.879
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 2545.15,
+          "iterations": 5000,
+          "se": 1.349,
+          "seFrom": "cell",
+          "racialsWorth": -5.51,
+          "racialsWorthSe": 1.906
+        }
+      ]
+    },
+    "prot_warrior_balanced": {
+      "metric": "tpb",
+      "races": [
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 52548.65,
+          "iterations": 5000,
+          "se": 54.016,
+          "seFrom": "cell",
+          "racialsWorth": 2509.75,
+          "racialsWorthSe": 74.607
+        },
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 51239.97,
+          "iterations": 5000,
+          "se": 52.059,
+          "seFrom": "cell",
+          "racialsWorth": 1391.41,
+          "racialsWorthSe": 72.852
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 50538.99,
+          "iterations": 5000,
+          "se": 51.764,
+          "seFrom": "cell",
+          "racialsWorth": 520.86,
+          "racialsWorthSe": 72.789
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 50233.54,
+          "iterations": 5000,
+          "se": 48.89,
+          "seFrom": "cell",
+          "racialsWorth": 459.94,
+          "racialsWorthSe": 68.819
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 50157.77,
+          "iterations": 5000,
+          "se": 48.83,
+          "seFrom": "cell",
+          "racialsWorth": 607.39,
+          "racialsWorthSe": 68.769
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 50147.75,
+          "iterations": 5000,
+          "se": 51.862,
+          "seFrom": "cell",
+          "racialsWorth": 113.02,
+          "racialsWorthSe": 73.171
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 50115.13,
+          "iterations": 5000,
+          "se": 51.176,
+          "seFrom": "cell",
+          "racialsWorth": 236.35,
+          "racialsWorthSe": 72.555
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 50045.08,
+          "iterations": 5000,
+          "se": 49.148,
+          "seFrom": "cell",
+          "racialsWorth": 388.06,
+          "racialsWorthSe": 69.126
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 50024.5,
+          "iterations": 5000,
+          "se": 50.093,
+          "seFrom": "cell",
+          "racialsWorth": 294.47,
+          "racialsWorthSe": 69.798
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 49977.76,
+          "iterations": 5000,
+          "se": 48.852,
+          "seFrom": "cell",
+          "racialsWorth": 278.04,
+          "racialsWorthSe": 68.953
+        }
+      ]
+    },
+    "prot_warrior_furyprot": {
+      "metric": "tps",
+      "races": [
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 2431.84,
+          "iterations": 5000,
+          "se": 1.67,
+          "seFrom": "cell",
+          "racialsWorth": 50.64,
+          "racialsWorthSe": 2.334
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 2424.34,
+          "iterations": 5000,
+          "se": 1.658,
+          "seFrom": "cell",
+          "racialsWorth": 36.08,
+          "racialsWorthSe": 2.325
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 2410.46,
+          "iterations": 5000,
+          "se": 1.657,
+          "seFrom": "cell",
+          "racialsWorth": 26.2,
+          "racialsWorthSe": 2.321
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 2406.87,
+          "iterations": 5000,
+          "se": 1.651,
+          "seFrom": "cell",
+          "racialsWorth": 14.24,
+          "racialsWorthSe": 2.306
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 2404.83,
+          "iterations": 5000,
+          "se": 1.665,
+          "seFrom": "cell",
+          "racialsWorth": 16.12,
+          "racialsWorthSe": 2.333
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 2402.44,
+          "iterations": 5000,
+          "se": 1.633,
+          "seFrom": "cell",
+          "racialsWorth": 7.69,
+          "racialsWorthSe": 2.305
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 2400.2,
+          "iterations": 5000,
+          "se": 1.643,
+          "seFrom": "cell",
+          "racialsWorth": 14.35,
+          "racialsWorthSe": 2.323
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 2397.32,
+          "iterations": 5000,
+          "se": 1.643,
+          "seFrom": "cell",
+          "racialsWorth": 18.96,
+          "racialsWorthSe": 2.316
+        },
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 2390.81,
+          "iterations": 5000,
+          "se": 1.642,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 2.322
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 2384.63,
+          "iterations": 5000,
+          "se": 1.666,
+          "seFrom": "cell",
+          "racialsWorth": -4.17,
+          "racialsWorthSe": 2.336
+        }
+      ]
+    },
+    "prot_warrior_mitigation": {
+      "metric": "survival",
+      "races": [
+        {
+          "race": "Tauren",
+          "faction": "horde",
+          "score": 11.06,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": 0.53,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Night Elf",
+          "faction": "alliance",
+          "score": 10.65,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": 0.11,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Dwarf",
+          "faction": "alliance",
+          "score": 10.57,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": 0.06,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Gnome",
+          "faction": "alliance",
+          "score": 10.56,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": 0.03,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Troll",
+          "faction": "horde",
+          "score": 10.55,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": -0.03,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Windshaper",
+          "faction": "horde",
+          "score": 10.55,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": -0.02,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Orc",
+          "faction": "horde",
+          "score": 10.54,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": 0,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Undead",
+          "faction": "horde",
+          "score": 10.53,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": -0.0,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "High Order",
+          "faction": "alliance",
+          "score": 10.53,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": -0.01,
+          "racialsWorthSe": 0.014
+        },
+        {
+          "race": "Human",
+          "faction": "alliance",
+          "score": 10.53,
+          "iterations": 5000,
+          "se": 0.01,
+          "seFrom": "cell",
+          "racialsWorth": -0.01,
+          "racialsWorthSe": 0.014
+        }
+      ]
+    }
+  },
+  "skyborne": [
+    {
+      "spec": "balance",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 1,
+      "totalRaces": 4,
+      "score": 927.73,
+      "pctOfTop": 100.0,
+      "racialsWorth": 15.28
+    },
+    {
+      "spec": "marksmanship",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 1,
+      "totalRaces": 8,
+      "score": 1077.03,
+      "pctOfTop": 100.0,
+      "racialsWorth": 12.17
+    },
+    {
+      "spec": "marksmanship_lone_wolf",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 1,
+      "totalRaces": 8,
+      "score": 1059.75,
+      "pctOfTop": 100.0,
+      "racialsWorth": 10.43
+    },
+    {
+      "spec": "frost",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 1,
+      "totalRaces": 6,
+      "score": 959.99,
+      "pctOfTop": 100.0,
+      "racialsWorth": 18.78
+    },
+    {
+      "spec": "enhancement",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 1,
+      "totalRaces": 5,
+      "score": 1122.77,
+      "pctOfTop": 100.0,
+      "racialsWorth": 11.3
+    },
+    {
+      "spec": "resto_druid",
+      "metric": "hps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 1,
+      "totalRaces": 4,
+      "score": 1253.57,
+      "pctOfTop": 100.0,
+      "racialsWorth": 5.03
+    },
+    {
+      "spec": "resto_shaman",
+      "metric": "hps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 1,
+      "totalRaces": 5,
+      "score": 1186.8,
+      "pctOfTop": 100.0,
+      "racialsWorth": 5.39
+    },
+    {
+      "spec": "resto_shaman_party",
+      "metric": "hps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 1,
+      "totalRaces": 5,
+      "score": 1244.59,
+      "pctOfTop": 100.0,
+      "racialsWorth": 12.7
+    },
+    {
+      "spec": "elemental",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 2,
+      "totalRaces": 5,
+      "score": 993.27,
+      "pctOfTop": 99.99,
+      "racialsWorth": 9.5
+    },
+    {
+      "spec": "marksmanship_lone_wolf",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 2,
+      "totalRaces": 8,
+      "score": 1059.21,
+      "pctOfTop": 99.95,
+      "racialsWorth": 8.83
+    },
+    {
+      "spec": "balance",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 2,
+      "totalRaces": 4,
+      "score": 927.21,
+      "pctOfTop": 99.94,
+      "racialsWorth": 15.45
+    },
+    {
+      "spec": "combat_swords",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 9,
+      "score": 1199.97,
+      "pctOfTop": 99.93,
+      "racialsWorth": 10.14
+    },
+    {
+      "spec": "feral_bear",
+      "metric": "tps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 4,
+      "score": 3025.05,
+      "pctOfTop": 99.93,
+      "racialsWorth": 16.42
+    },
+    {
+      "spec": "subtlety",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 9,
+      "score": 1235.32,
+      "pctOfTop": 99.88,
+      "racialsWorth": 8.27
+    },
+    {
+      "spec": "beast_mastery",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 8,
+      "score": 1030.0,
+      "pctOfTop": 99.83,
+      "racialsWorth": 11.57
+    },
+    {
+      "spec": "feral",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 4,
+      "score": 1065.87,
+      "pctOfTop": 99.77,
+      "racialsWorth": 7.75
+    },
+    {
+      "spec": "resto_druid_party",
+      "metric": "hps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 2,
+      "totalRaces": 4,
+      "score": 1507.17,
+      "pctOfTop": 99.73,
+      "racialsWorth": -4.0
+    },
+    {
+      "spec": "arms",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 10,
+      "score": 1048.81,
+      "pctOfTop": 99.65,
+      "racialsWorth": 11.11
+    },
+    {
+      "spec": "fury",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 10,
+      "score": 1112.91,
+      "pctOfTop": 99.64,
+      "racialsWorth": 14.45
+    },
+    {
+      "spec": "fury_2h",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 2,
+      "totalRaces": 10,
+      "score": 1084.73,
+      "pctOfTop": 99.61,
+      "racialsWorth": 12.39
+    },
+    {
+      "spec": "resto_druid",
+      "metric": "hps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 3,
+      "totalRaces": 4,
+      "score": 1253.14,
+      "pctOfTop": 99.97,
+      "racialsWorth": 4.12
+    },
+    {
+      "spec": "feral_bear",
+      "metric": "tps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 4,
+      "score": 3022.04,
+      "pctOfTop": 99.84,
+      "racialsWorth": 16.49
+    },
+    {
+      "spec": "survival_melee",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 3,
+      "totalRaces": 8,
+      "score": 1075.3,
+      "pctOfTop": 99.68,
+      "racialsWorth": 8.79
+    },
+    {
+      "spec": "feral",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 4,
+      "score": 1064.25,
+      "pctOfTop": 99.62,
+      "racialsWorth": 8.35
+    },
+    {
+      "spec": "fury",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 10,
+      "score": 1112.63,
+      "pctOfTop": 99.62,
+      "racialsWorth": 13.0
+    },
+    {
+      "spec": "marksmanship",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 8,
+      "score": 1071.55,
+      "pctOfTop": 99.49,
+      "racialsWorth": 11.96
+    },
+    {
+      "spec": "fury_2h",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 10,
+      "score": 1083.42,
+      "pctOfTop": 99.49,
+      "racialsWorth": 12.21
+    },
+    {
+      "spec": "feral_bear_balanced",
+      "metric": "tpb",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 3,
+      "totalRaces": 4,
+      "score": 76853.74,
+      "pctOfTop": 96.31,
+      "racialsWorth": 813.01
+    },
+    {
+      "spec": "feral_bear_mitigation",
+      "metric": "survival",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 3,
+      "totalRaces": 4,
+      "score": 13.77,
+      "pctOfTop": 95.49,
+      "racialsWorth": 0.01
+    },
+    {
+      "spec": "mutilate",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 4,
+      "totalRaces": 9,
+      "score": 1139.94,
+      "pctOfTop": 99.85,
+      "racialsWorth": 8.97
+    },
+    {
+      "spec": "beast_mastery",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 4,
+      "totalRaces": 8,
+      "score": 1027.32,
+      "pctOfTop": 99.57,
+      "racialsWorth": 11.04
+    },
+    {
+      "spec": "arms",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 4,
+      "totalRaces": 10,
+      "score": 1047.25,
+      "pctOfTop": 99.5,
+      "racialsWorth": 10.82
+    },
+    {
+      "spec": "resto_druid_party",
+      "metric": "hps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 4,
+      "totalRaces": 4,
+      "score": 1503.14,
+      "pctOfTop": 99.47,
+      "racialsWorth": -3.93
+    },
+    {
+      "spec": "survival_melee",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 4,
+      "totalRaces": 8,
+      "score": 1072.97,
+      "pctOfTop": 99.46,
+      "racialsWorth": 8.89
+    },
+    {
+      "spec": "prot_warrior",
+      "metric": "tps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 4,
+      "totalRaces": 10,
+      "score": 2570.62,
+      "pctOfTop": 98.74,
+      "racialsWorth": 20.69
+    },
+    {
+      "spec": "feral_bear_balanced",
+      "metric": "tpb",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 4,
+      "totalRaces": 4,
+      "score": 76424.38,
+      "pctOfTop": 95.77,
+      "racialsWorth": 677.81
+    },
+    {
+      "spec": "feral_bear_mitigation",
+      "metric": "survival",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 4,
+      "totalRaces": 4,
+      "score": 13.75,
+      "pctOfTop": 95.35,
+      "racialsWorth": 0.0
+    },
+    {
+      "spec": "arcane",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 5,
+      "totalRaces": 6,
+      "score": 1020.61,
+      "pctOfTop": 99.0,
+      "racialsWorth": 7.6
+    },
+    {
+      "spec": "prot_warrior_furyprot",
+      "metric": "tps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 5,
+      "totalRaces": 10,
+      "score": 2404.83,
+      "pctOfTop": 98.89,
+      "racialsWorth": 16.12
+    },
+    {
+      "spec": "prot_warrior",
+      "metric": "tps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 5,
+      "totalRaces": 10,
+      "score": 2567.84,
+      "pctOfTop": 98.63,
+      "racialsWorth": 17.43
+    },
+    {
+      "spec": "subtlety",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 6,
+      "totalRaces": 9,
+      "score": 1233.54,
+      "pctOfTop": 99.74,
+      "racialsWorth": 8.24
+    },
+    {
+      "spec": "combat_swords",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 6,
+      "totalRaces": 9,
+      "score": 1196.99,
+      "pctOfTop": 99.68,
+      "racialsWorth": 8.62
+    },
+    {
+      "spec": "mutilate",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 6,
+      "totalRaces": 9,
+      "score": 1138.02,
+      "pctOfTop": 99.68,
+      "racialsWorth": 8.44
+    },
+    {
+      "spec": "frostfire",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 6,
+      "totalRaces": 6,
+      "score": 1021.51,
+      "pctOfTop": 98.7,
+      "racialsWorth": 5.26
+    },
+    {
+      "spec": "fire",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 6,
+      "totalRaces": 6,
+      "score": 1042.43,
+      "pctOfTop": 96.16,
+      "racialsWorth": -26.24
+    },
+    {
+      "spec": "prot_warrior_mitigation",
+      "metric": "survival",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 6,
+      "totalRaces": 10,
+      "score": 10.55,
+      "pctOfTop": 95.39,
+      "racialsWorth": -0.02
+    },
+    {
+      "spec": "survival_weave",
+      "metric": "dps",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 7,
+      "totalRaces": 8,
+      "score": 1138.08,
+      "pctOfTop": 95.87,
+      "racialsWorth": -40.43
+    },
+    {
+      "spec": "prot_warrior_balanced",
+      "metric": "tpb",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 7,
+      "totalRaces": 10,
+      "score": 50115.13,
+      "pctOfTop": 95.37,
+      "racialsWorth": 236.35
+    },
+    {
+      "spec": "prot_warrior_furyprot",
+      "metric": "tps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 8,
+      "totalRaces": 10,
+      "score": 2397.32,
+      "pctOfTop": 98.58,
+      "racialsWorth": 18.96
+    },
+    {
+      "spec": "survival_weave",
+      "metric": "dps",
+      "race": "Windshaper",
+      "faction": "horde",
+      "rank": 8,
+      "totalRaces": 8,
+      "score": 1134.45,
+      "pctOfTop": 95.57,
+      "racialsWorth": -38.27
+    },
+    {
+      "spec": "prot_warrior_balanced",
+      "metric": "tpb",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 8,
+      "totalRaces": 10,
+      "score": 50045.08,
+      "pctOfTop": 95.24,
+      "racialsWorth": 388.06
+    },
+    {
+      "spec": "prot_warrior_mitigation",
+      "metric": "survival",
+      "race": "High Order",
+      "faction": "alliance",
+      "rank": 9,
+      "totalRaces": 10,
+      "score": 10.53,
+      "pctOfTop": 95.21,
+      "racialsWorth": -0.01
+    }
+  ]
+}

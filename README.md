@@ -1,5 +1,63 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# WOW
+# WoW Forever (`1.60.1`) — Squad Knowledge Base & Local AddOn Sync
 
-Created in [T3 Code](https://t3.codes).
+A neutral knowledge base, live patch/sim tracker, and standard Blizzard-API local character & opt-in Party/Raid sync kit for **World of Warcraft: Forever (`1.60.1` / `## Interface: 16001`)**.
+
+> **Safety & Policy Note:** Uses only standard WoW UI AddOn APIs and local `SavedVariables` file reads (no process-memory reading, no DLL injection, no input automation, no binary modification). Squad networking is **disabled by default** until you explicitly opt in with `/squadsync on`, sends at most one bounded `<=240`-byte packet to `PARTY`/`RAID` only (zero Guild spam, zero offline Whispers), and never transmits gold, bank, bags, or chat.
+
+Designed so every friend in your group can point their AI coding assistant (T3 Code, Claude Code, Cursor, Codex, etc.) at this repo and ask accurate, **zero-Classic-1.12-hallucination** questions grounded in:
+1. Their own live character (`local/character.md`)
+2. Their whole friend squad's live levels, classes, professions & Camping buffs (`roster/squad.md`)
+3. Their own installed WoW Forever `1.60.1` client addon databases
+4. Official Blizzard hotfixes, Blue Posts, and live SixtySim Phase 1 rankings (all 35 specs)
+
+---
+
+## Quick Start (2 Minutes per Friend)
+
+### Prerequisites
+- **Python 3.10+** (zero `pip install` needed — 100% Python standard library)
+- **World of Warcraft: Forever (`_forever_`)** installed
+- *(Optional, strongly recommended free CurseForge addons)*: see [addon/RECOMMENDED-ADDONS.md](addon/RECOMMENDED-ADDONS.md)
+
+### Setup
+```bash
+# 1. Run the one-time setup wizard (auto-detects WoW Forever, picks your character, installs ForeverSquadSync)
+python scripts/setup.py
+
+# 2. Pull the latest official Blizzard hotfixes, Blue Posts, and SixtySim Phase 1 meta
+python scripts/sync_hotfixes.py
+python scripts/sync_sixtysim.py
+```
+
+### In-Game Squad Setup (Opt-In, Party/Raid Only)
+1. Enable **`ForeverSquadSync`** in your WoW AddOns menu and enter the world.
+   - **By default, it runs 100% offline locally** (exports your own stats, gear, talents, professions, and quests to `SavedVariables` with zero addon network traffic).
+2. *(Optional)* To share coordination metadata (level, class, race, zone, spec, professions, main/offhand) with friends while grouped in **Party/Raid**, run once in-game:
+   ```text
+   /squadsync on
+   ```
+   *(Optionally add a routing tag with `/squadsync tag mygroup` — note: addon channel tags are routing filters, not encryption.)*
+3. Run `/reload` (or log out) to flush to disk, then `python scripts/sync_character.py` (~60 ms) anytime before asking your agent.
+
+---
+
+## Repository Structure
+
+| Path | Purpose |
+| :--- | :--- |
+| [AGENTS.md](AGENTS.md) | Neutral anti-hallucination constitution read automatically by any AI agent |
+| [addon/ForeverSquadSync/](addon/ForeverSquadSync/) | Essential read-only WoW Forever addon (`## Interface: 16001`) + silent squad mesh |
+| [addon/RECOMMENDED-ADDONS.md](addon/RECOMMENDED-ADDONS.md) | Curated list of essential, recommended, and optional CurseForge addons |
+| [docs/core/wow-forever-fundamentals.md](docs/core/wow-forever-fundamentals.md) | Universal WoW Forever `1.60.1` mechanics, races, dungeons, bags & Camping |
+| [docs/core/camping-and-sleeping-bag.md](docs/core/camping-and-sleeping-bag.md) | Full Camping buff matrix & Horde Cozy Sleeping Bag `/way` route |
+| [docs/core/sources-and-patch-tracker.md](docs/core/sources-and-patch-tracker.md) | Authoritative WoW Forever sources & update playbook |
+| [docs/classes/warrior/](docs/classes/warrior/) | Example class module (Warrior mechanics, Prot 1–60 guide, professions & gold) — add any class here! |
+| [docs/patches/](docs/patches/) | Auto-synced official Blizzard hotfixes, Blue Posts & SixtySim Phase 1 meta (all 35 specs) |
+| [scripts/setup.py](scripts/setup.py) | Interactive one-command setup wizard (Windows & macOS) |
+| [scripts/sync_character.py](scripts/sync_character.py) | Syncs `local/character.md` (gitignored) & `roster/squad.md` |
+| [scripts/sync_hotfixes.py](scripts/sync_hotfixes.py) | Pulls official Blizzard rolling hotfixes + official Forum Blue Posts JSON |
+| [scripts/sync_sixtysim.py](scripts/sync_sixtysim.py) | Pulls live Phase 1 DPS/Tank/Race sims from `sixtysim.com` |
+| [scripts/query_forever_db.py](scripts/query_forever_db.py) | Instant local search across installed `ForeverDungeonJournal`, `SkillUpForever` & `QuestieDB` |
+| [scripts/check_ah_prices.py](scripts/check_ah_prices.py) | Reads live realm Auction House prices from local `Auctionator.lua` |

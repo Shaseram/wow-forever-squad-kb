@@ -1,0 +1,2195 @@
+# WoW: Forever Hotfixes - December 11, 2026
+
+> **Official URL:** https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-11-2026  
+> **Publish Date:** `2026-12-12` | **Synced:** `2026-12-13 03:35:52`
+
+---
+Here you will find a list of hotfixes that address various issues related to World of Warcraft: Forever.
+
+This list will be updated as additional hotfixes are applied.
+
+## Hotfixes
+
+December 11, 2026
+
+Classes
+
+- Developers’ notes: Several damage absorb spells and Drain Life have been increased in effectiveness for their lower-rank versions, to better reflect current player Health calculations. The intent is to improve leveling gameplay without increasing player power at level 60.
+
+- Mage
+
+Ice Barrier base points of Ranks 1 and 2 increased by 20% and Rank 3 by 10%. Rank 4 unchanged.
+
+- Mana Shield base points of Ranks 1-4 increased by 20% and Rank 5 by 8%. Rank 6 unchanged.
+
+- Fire Ward and Frost Ward base points of Ranks 1-3 increased by 30% and Rank 4 by 15%. Rank 5 unchanged.
+
+- Priest
+
+Power Word: Shield base points of Ranks 1-6 increased by 30%, Rank 7 increased 20%, Rank 8 by 15%, and Rank 9 by 7%. Rank 10 unchanged.
+
+- Warlock
+
+Drain Life base points of Ranks 1-4 increased by 20% and Rank 5 by 9%. Rank 6 unchanged.
+
+Dungeons and Raids
+
+- Hyjal Summit
+
+Anara Chillwind
+
+Singularity damage reduced by 35% and is now able to be resisted.
+
+- Starfall damage reduced by 35% and is now able to be resisted
+
+- Starfall starting cooldown increased by 2 seconds.
+
+- Lunar Mark cooldown increased by 7 seconds.
+
+- Lunar Mark now affects 5 targets (was of 6).
+
+- Lunar Mark damage reduced by 4%.
+
+- Lunar Fire cooldown decreased by 2 seconds.
+
+- Lunar Venting damage reduced by 35%.
+
+Enemies
+
+- Removed two enemies that spawned directly outside of the Barrow Deeps instance portal in Winterspring.
+
+Professions
+
+- Developers’ notes: Over the first 48 hours of raids and the adjustments that we made to encounters yesterday, we’ve been keeping a close eye on raid consumable usage and costs. We want preparing for raid night to feel rewarding, and we want to keep gathering, Alchemy, and endgame dungeons meaningful. Combined with shorter, smoother boss encounters reducing wipe re-buffs and mana strain, we’ve completed a set of changes that should lower the crafting cost of the biggest raid consumables, reduce how often you need to refresh Elixirs mid-raid, and increase the flow of raid materials coming from endgame dungeons.
+
+- Alchemy
+
+All stat-increase Elixirs with a 30-minute duration have had their duration increased to 1 hour. Elixirs that previously lasted 1 hour and all short-duration utility/novelty potions remain unchanged.
+
+- Winterfall Firewater and Distilled Firewater now last 30 minutes (was 20 minutes).
+
+- Flask of the Titans now requires 20 Gromsblood (was 30) and 6 Stonescale Oil (was 10).
+
+- Flask of Distilled Wisdom now requires 20 Dreamfoil (was 30) and 6 Icecap (was 10).
+
+- Flask of Supreme Power now requires 20 Dreamfoil (was 30) and 6 Mountain Silversage (was 10).
+
+- Flask of Chromatic Resistance now requires 20 Icecap (was 30) and 6 Mountain Silversage (was 10).
+
+- Greater Mageblood Elixir now requires 2 Blindweed (was 3) and 1 Arthas’ Tears (was 2).
+
+- Elixir of the Phalanx now requires 2 Sungrass (was 4).
+
+- Elixir of Ferocity now requires 2 Gromsblood (was 3).
+
+- Elixir of Cunning now requires 1 Gromsblood (was 2).
+
+- Elixir of the Grizzly now requires 2 Gromsblood (was 3).
+
+- Elixir of the Whale now requires 2 Dreamfoil (was 3).
+
+- Elixir of Sages now requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).
+
+- Elixir of the Owl now requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).
+
+- Elixir of Shadow Power now requires 2 Ghost Mushroom (was 3).
+
+- Greater Arcane Elixir now requires 2 Dreamfoil (was 3).
+
+- Elixir of Nature Power now requires 3 Golden Sansam (was 4) and 1 Sungrass (was 2).
+
+- Elixir of Wicked Regeneration now requires 1 Dreamfoil (was 2).
+
+- Elixir of Greater Spirit now requires 2 Arthas’ Tears (was 3).
+
+- Greater Cleric’s Elixir now requires 2 Arthas’ Tears (was 3).
+
+- Elixir of Greater Fortitude now requires 3 Sungrass (was 4).
+
+- Distilled Firewater now requires 1 Gromsblood (was 2).
+
+- Major Mana Potion now requires 2 Dreamfoil (was 3) and 1 Icecap (was 2).
+
+- Superior Mana Potion now requires 1 Sungrass (was 2) and 1 Blindweed (was 2).
+
+- Mighty Rage Potion now requires 2 Gromsblood (was 3).
+
+- Major Mender’s Potion now requires 2 Dreamfoil (was 3) and a Crystal Vial (was Imbued Vial).
+
+- Major Frenzy Potion now requires 2 Plaguebloom (was 3) and a Crystal Vial (was Imbued Vial).
+
+- Major Spellblasting Potion now requires a Crystal Vial (was Imbued Vial).
+
+- Enchanting
+
+Disenchanting crafted raid items no longer grants a Malleable Essence of Nature.
+
+Rewards
+
+- Damaged Undermine Supply Crate
+
+Now provides significantly increased yields across the crate’s material pool, with stronger weighting toward high-demand raiding herbs.
+
+- Now has a substantially increased chance to contain a rare bonus material in each crate.
+
+- Now contains Dark Rune and Death Lotus and an increased yield of existing rare drops.
+
+- No longer rewards Raw Winter Squid, Stonescale Eel, Devilsaur Leather, or Huge Emerald.
+
+December 10, 2026
+
+Classes
+
+- Hunter
+
+Fixed an issue where Explosive Trap was not hitting consistently on targets.
+
+- Fixed an issue where Explosive Trap was not able to be present on targets by multiple Hunters at the same time.
+
+- Fixed an issue where Explosive Trap was not activating Entrapment.
+
+- Fixed an issue where Frost Trap was not able to be present on targets by multiple Hunters at the same time.
+
+Dungeons and Raids
+
+- Blackrock Spire
+
+Rend Blackhand, Pyroguard Emberseer, and Lord Valthalak are now classified as Elite.
+
+- Chromatic Elite Guards now respawn with General Drakkisath.
+
+- Ruins of Lordaeron
+
+Ghoul Plague has had its effect reduced.
+
+- Developers’ notes: We want WoW Forever raids to have a steady and satisfying difficulty curve. Raid encounters should generally be approachable for a wide variety of raid groups, particularly those who are experiencing success in endgame dungeons such as Upper Blackrock Spire, Stratholme, Scholomance, and Shaper's Terrace. Being able to make appreciable progress through a large raid like Hyjal Summit or Barrow Deeps in your first foray into the dungeon should be the goal for those groups. Many of the early bosses in the raids simply do too much damage or have too much health, and the healing requirements are higher than we'd like.
+
+- Barrow Deeps
+
+All enemies’ melee damage reduced by 25%.
+
+- Deepfrost Webspinner’s Poison Spray damage reduced by 12%.
+
+- Deepfrost Matriarch’s Poison Charge periodic damage now ticks less frequently.
+
+- Deepscar Wendigo’s Frost Breath damage reduced by 10%.
+
+- Deepscar Brute’s War Stomp damage reduced by 30%, Cleave damage reduced by 40%, Cleave now chains to 3 targets (was 5), and Execute damage reduced by 30%.
+
+- Deepscar Hunter’s Rend Flesh damage reduced by 10%.
+
+- Chillhowl
+
+Health reduced by 20%.
+
+- Blizzard damage reduced by 10%.
+
+- Fixed an issue that was causing Stalagmite Upheaval hitting a player twice from a single cast.
+
+- Khalith the Dreadspinner
+
+Broodweaver Arrax health reduced by 10%.
+
+- Khalith the Dreadspinner health reduced by 10%.
+
+- Ruinous Blight initial hit damage reduced by 10%. Damage over time remains unchanged.
+
+- Amethrax
+
+Geode Pulse damage reduced by 10%.
+
+- Elder Tangleclaw
+
+All four totems (Earth, Fire, Wind, Water) health reduced by 20%.
+
+- Elder Tangleclaw health reduced by 20%.
+
+- Crushing Waters health reduced by 20%.
+
+- Well of Sorrow
+
+Health reduced by 20%.
+
+- Power Overwhelming damage reduced by 20% per stack.
+
+- Corrupted Tears health reduced by 20%.
+
+- Hyjal Summit
+
+All enemies’ melee damage reduced by 25%.
+
+- Snow Giant Frostbolt Volley now impacts 10 targets (was 15) and damage increased by 20%.
+
+- Snow Giant Frostbolt Volley casts less frequently.
+
+- Snow Giant Frost Nova damage reduced by 50%.
+
+- Bandalar
+
+Bandalar health reduced by 20%.
+
+- Treants’ health reduced by 20%.
+
+- Thorns aura damage reduced by 15%.
+
+- Time-Lost Battalion
+
+Chaotic Attack damage reduced by 10%.
+
+- Phasic Rend damage reduced by 10%.
+
+- Old Gloomlurker
+
+Mist-Forgotten Horrors health reduced by 25%.
+
+- Gruesome Wail damage reduced by 10%.
+
+- Elder Minderel
+
+Ala'ro's health reduced by 10%.
+
+- Elder Minderel's health reduced by 10%.
+
+- Moonfire direct damage reduced by 10%.
+
+- Moonfire periodic damage reduced by 10%.
+
+- Ancient of Decay
+
+Health reduced by 20%.
+
+- Mycosis damage reduced by 20%.
+
+- Gharalis
+
+Boiling Scream initial damage reduced by 10% and periodic damage reduced by 20%.
+
+- Anara Chillwind
+
+Health reduced by 20%.
+
+- Lunar Cascade damage reduced by 20%.
+
+- Starfall impact time increased by 0.5 seconds.
+
+- Starfall now has a spell visual indicating its impact location.
+
+- Starfall now grabs the targets location when the cast completes and not slightly after.
+
+- Singularity periodic damage reduced by 20%.
+
+- The Wild King
+
+Dreamfall damage reduced by 10%.
+
+- Fixed an issue that sometimes prevented the Wild King from casting Dreamfall or Convoke the Spirits.
+
+Enemies
+
+- Felbloood Scar - Ashen Acolyte will not always endlessly Shadow Bolt you from max range and should now have a chance to use additional spells in combat.
+
+- Riverglades - Reduced the amount of healing from the Murloc Tideskimmer's Drink Healing Potion spell.
+
+- Riverglades - Added a 1.5 second cast time to the Murloc Tideskimmer's Drink Healing Potion spell.
+
+Items and Spells
+
+- The Draconic Infused Emblem is now correctly unique-equipped.
+
+Player versus Player
+
+- Warsong Gulch
+
+Increased honor gained from capturing the flag to 180 (was 80).
+
+Quests
+
+- Searing Gorge - "Suntara Stones" will now abandon if the Singed Letter is deleted, and vice versa. The Singed Letter object near Dorius' untimely demise is now available without having to escort Dorius to said demise first, if you have previously done so.
+
+December 9, 2026
+
+Dungeons
+
+- Stratholme
+
+Premium Grimm Tobacco should now consistently spawn Ezra Grimm.
+
+- Grand Crusader Dathrohan should now always transform when his health reaches 40%.
+
+Items and Spells
+
+- The Warchief’s Blessing, Might of Stormwind, and Rallying Cry of the Dragonslayer world buffs now affect players in all capital cities (Orgrimmar, Undercity, Thunder Bluff, Stormwind, Ironforge, and Darnassus).
+
+- Warchief’s Blessing and Might of Stormwind no longer affect players in Durotar, The Barrens, Elwynn Forest, Westfall, or Redridge Mountains.
+
+Developers’ notes: These adjustments stem from our goal of protecting and nurturing social experiences, leaning in on the shared moment of celebrating in capital cities where players naturally gather before heading off to their next adventure. We also want all of the cities to be relevant places for obtaining these powerful benefits - not just Stormwind and Orgrimmar. We also recognize that having the Warchief’s Blessing and Might of Stormwind go to the low-level human and orc zones in a realmless world meant that low-level characters were perpetually powered up in a way that trivialized the early leveling experience and could create pressure to level only in those zones. A new character can still travel to their nearby capital city to obtain this buff.
+
+- Darkmoon Faire Decks are now operational.
+
+Professions
+
+- Enchanting
+
+Enchant Bracer - Lesser Deflection and Enchant Necklace - Deflection now grant their stated +5 Defense (was incorrectly +2).
+
+Quests
+
+- “The Man in the Iron Chains" can now be handed in to Mason Connery at the entrance to Alcaz Prison after being freed from his cell near the final boss of the dungeon.
+
+- Paladin players may now purchase "The Bloody Missive" quest starter item from Bartender Lillian at the Theramore Inn if they fail to loot the item or lose the item after completing the quest "Elrick, Paladin of the Silver Hand".
+
+- Searing Gorge - Significantly reduced the time it takes for players to be eligible to loot the Twilight Artifact for the quest "Release Them".
+
+- Adjusted the respawn time for Magregan Deepshadow for "Amulet of Secrets".
+
+- Improved the ability for Carved Figurine to be interactable by gamepad users on the quest “Wet Job”.
+
+December 8, 2026
+
+Classes
+
+- Hunter
+
+Fixed an issue where Hunter pets were not gaining the correct amount of hit from their master. Hunter pets were gaining too much hit chance, and now they gain hit chance from the Hunter's Ranged Hit Chance.
+
+- Fixed an issue where Summon Hawk's damage was previously reduced by too much.
+
+- Developers’ notes: The following spells have been updated to reflect the impact of the previously implemented increase in player stamina.
+
+- All Pet Base Health increased by 25%.
+
+- All Pet Health Scaling increased by 25%.
+
+- Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase to the damage they dealt.
+
+- Mend Pet healing increased by 25%.
+
+- Paladin
+
+Fixed a bug where some Paladins could fail to correctly learn Apprentice riding when they obtained their level 40 mount. If your character is in a state where they don't have Apprentice riding and you have completed the affiliated quests, attempting to mount your class mount will grant Apprentice riding and fix-up your character.
+
+- Warlock
+
+Fixed a bug where some Warlocks could fail to correctly learn Apprentice riding when they obtained their level 40 mount. If your character is in a state where they don't have Apprentice riding and you have completed the affiliated quests, attempting to mount your class mount will grant Apprentice riding and fix-up your character.
+
+- Developers’ notes: The following spells have been updated to reflect the impact of the previously implemented increase in player stamina.
+
+- All Pet Base Health increased by 25%.
+
+- All Pet Health Scaling increased by 25%.
+
+- Pet auto attack damage reduced by 20%. This is a fix to a bug that caused pets to unintentionally receive an increase to the damage they dealt.
+
+- Health Funnel healing increased by 25%.
+
+Items and Spells
+
+- Fixed a bug where Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber, and the Defias Enforcer's Garb set bonus could be incorrectly activated by non-damaging attacks or could be incorrectly activated twice by Execute.
+
+- The Revelation Enchant is no longer incorrectly consumed by the initial cast of Holy Shock and Light's Vigil, preventing those spells from critically striking. Now it should cause both a Holy Shock on a Light's Vigil target to critically strike and the Light's Vigil to critically strike.
+
+- Developers’ notes: The following items and spells have been updated to correct for the impact of the previously implemented increase in player stamina.
+
+- All ranks of Healthstone healing increased by 25%.
+
+- Whipper Root Tuber healing increased by 25%.
+
+- Enriched Manna Biscuit healing increased by 25%.
+
+- Alterac Manna Biscuit healing increased by 25%.
+
+- Lesser Arcanum of Constitution Health increased by 50%. Tooltip will be updated at a later date.
+
+- Ankh of Life healing increased by 25%.
+
+- Major Recombobulator healing increased by 25%.
+
+- Minor Recombobulator healing increased by 25%.
+
+- Orb of Noh'Orahil and Orb of Dar'Orahil healing increased by 25%.
+
+- Arena Grand Master's absorb increased by 25%.
+
+- Mark of the Red Flight's Fire damage absorb increased by 25%.
+
+- All versions of the Talisman of Arathor and Defiler's Talisman absorb increased by 25%.
+
+- Gnomish Harm Prevention Belt absorb increased by 25%.
+
+- Blazing Emblem's Fire damage absorb increased by 25%.
+
+- Jang'thraze the Protector absorb proc increased by 25%.
+
+- Tea with Sugar healing increased by 25%. Mana increase not increased. Tooltip will be updated at a later date.
+
+- Crystal Restore healing increased by 25%.
+
+- Night Dragon's Breath healing increased by 25%.
+
+- Razorlash Root healing increased by 25%. Mana increase not increased. Tooltip will be updated at a later date.
+
+- Restoring Balm healing increased by 25%.
+
+- Tessa's Tonic healing increased by 25%. Mana increase not increased. Tooltip will be updated at a later date.
+
+Professions
+
+- Developers’ notes: The crafting cost of many recipes from reputations have been significantly reduced, the reputation gains they provide have been increased, and their required level has been increased to match the required level of each tier of profession skill.
+
+- Craftsman’s Writs are now one-time completion quests (were daily).
+
+- Reputation gains from Craftsman’s Writs are being increased:
+
+- Journeyman writs now give 175 reputation (was 75) and up to 1 gold (was 50 silver).
+
+- Expert writs now give 225 reputation (was 125) and up to 2 gold 50 silver (was 1 gold). Expert writs now require level 20.
+
+- Artisan writs now give 300 reputation (was 200) and up to 6 gold (was 2 gold). Artisan writs now require level 35.
+
+- Two new one-time quests are now available from Dokimi and Marcy Baker.
+
+“You’re Hired!”, which requires completion of “Shipping Label”. This quest asks you to turn in 3 additional stocked Waylaid Crates, and grants 3000 reputation, 25 Merchant’s Favor, and a Sealed Journeyman Writ.
+
+- “Special Deliveries”, which requires completion of “You’re Hired!“. This quest asks you to fulfill 3 Craftsman’s Writs, and grants 4000 reputation, 30 Merchant’s Favor, and rewards you with your choice between a Sealed Journeyman, Expert, or Artisan Writ.
+
+- Developers’ notes: Completion progress will be retroactive for writs fulfilled after this change even if you are not yet on the quest “Special Deliveries”.
+
+- Adjusted the distribution of Waylaid Crates and Craftsman’s Writs such that writs are slightly more common than before.
+
+- The destination for Craftsman’s Writs will now be marked on your map even if you do not yet have the requested item.
+
+- Fixed a bug that caused the stocking of Wool Cloth, Silk Cloth, Mageweave Cloth, Runecloth, and Golden Power Cores to grant a lower tier turn-in crate than intended.
+
+- Developers’ notes: The primary goal with the changes above is to alleviate the high barrier of entry that disproportionately affects recipes at higher tiers of crafting, in addition to making the system more intuitive and approachable. As before, you can choose to use Forged Delivery Receipts and Forger’s Quills to your advantage, but you may find completion of Craftsman’s Writs alongside these new quests to be a more lucrative path towards your goals. We recognize that an undesired consequence of these changes is the difficulty in seeing at-a-glance whether any given writ has already been completed. We’re investigating ways to surface this information in a future update.
+
+- Engineering
+
+Schematic: Gyrofreeze Ice Reflector can again be purchased from Xizzer Fizzbolt.
+
+- Leatherworking
+
+- Pattern: Stormshroud Pants can again be purchased from Leonard Porter and Werg Thickblade.
+
+- Tailoring
+
+Mooncloth Boots is now correctly learned upon completion of the quest "Sacred Cloth". If you are missing this recipe, you can speak with Meilosh while above 240 Tailoring to learn it again.
+
+Quests
+
+- The document box obtained from the quest "More Valuable Than Gold" now binds on pickup.
+
+- Danitha Morr will now more reliably offer you a replacement Symbol of Life should you misplace it at any point during the "A Lesson in Divinity" paladin questline in Bandarion Keep.
+
+- The Moonsilver Blade needed for the paladin quest "Old Fire-Eye" can no longer be sold to vendors. If you have misplaced your Moonsilver Blade, you may speak with Ott in Tarren Mill to purchase a replacement.
+
+Races
+
+- Touch of the Grave now does 4% of the Undead's maximum health as damage (was 5%) and now heals for 25% more (healing unchanged).
+
+Developers’ notes: This corrects for the impact of the previously implemented increase in player stamina, making the damage dealt the same as before, but the healing now reflects the size of players’ health pools.
+
+December 7, 2026
+
+Classes
+
+- Fixed an issue where some Priest and Hunter talents from the early development of Forever were unintentionally accessible. Talent points spent on these talents have been refunded.
+
+- Developers’ notes: Over the last couple of weeks, we’ve seen an increasing number of WoW: Forever players completing their leveling journey to 60. We’ve gotten a great deal of data about how the classes are faring, in addition to feedback directly from players that lines up with the data. We’ve come to the conclusion that a round of class tuning is in order, to bring those that are under- and over-performing closer together. Previously posted Hunter changes went live last week, and the remainder of these changes went live thereafter, detailed below.
+
+- Druid
+
+Natural Reaction Dodge bonus increased to 2/4/6/8/10% (was 1/2/3/4/5%).
+
+- Thick Hide armor per level increased to 1/2/3 (was 0.66/1.33/2).
+
+- Lacerate weapon damage per stack increased to 20% (was 10%).
+
+- Maul threat generated is now on a multiplier of 1.2 (was 1.75).
+
+- Lacerate weapon damage threat generated is now on a multiplier of 1.5 (was 3.33).
+
+- Lacerate damage-over-time threat generated is now on a multiplier of 2.3 (was 3.33).
+
+- Primal Bite threat generated is now on a multiplier of 2.1 (was 3).
+
+- Paladin
+
+Righteous Fury bonus to all threat generated increased to 80% (was 33%).
+
+- Damage from Seal of Fury, Judgement of Fury, and Holy Shield reduced by approximately 18%.
+
+- Seal of Fury will now convert 100% of the damage it deals into an absorb (was 50%).
+
+- Improved Righteous Fury now reduces damage taken while Righteous Fury is active by 4/8/12% (was 3/6/9%).
+
+- Holy
+
+Holy Shock base healing value before modifiers increased by 20%.
+
+- Oath of Light’s benefits increased by approximately 50%.
+
+- Priest
+
+Shadow
+
+Shadow Weaving now increases the Priest’s Shadow damage by 3% per stack (was 2% per stack).
+
+- Improved Mind Flay now increases Mind Flay damage per subsequent tick by 18/25% (was 10/20%).
+
+- Rogue
+
+Eviscerate damage increased by 11%.
+
+- Deadly Poison damage increased by 35%.
+
+- Instant Poison damage increased by 20%.
+
+- Garrote damage increased by 18%.
+
+- Rupture damage increased by 18%.
+
+- Assassination
+
+Mutilate damage increased to 100% weapon damage (was 90%) and now deals 50% increased damage to Poisoned targets (was 20%).
+
+- Combat
+
+- Aggression now increases Eviscerate and Sinister Strike damage by 10/20/30% (was 5/10/15%).
+
+- Subtlety
+
+Hemorrhage now deals 145% weapon damage (was 100%), increased to 210% with a dagger equipped (was 145%), and increases Rupture and Garrote damage done by the Rogue by 40% (was 15%).
+
+- Boot Knife now also decreases the cost of your next Finishing Move by 10 Energy when it triggers.
+
+- Death Mark’s cap on stored damage has been increased by 50%.
+
+- Shaman
+
+Elemental
+
+Call of Thunder talent now also reduces the mana cost of Lightning Bolt and Chain Lightning by 50%.
+
+- Lightning Mastery cooldown reduced to 2 minutes (was 3 minutes).
+
+- Enhancement
+
+Maelstrom Weapon now also increases Spell Hit chance by 1/3/5/7/9% and increases damage done by Lightning Bolt per stack of Maelstrom by 3/6/9/12/15%.
+
+- Developers’ notes: We anticipate doing additional tuning in the future as more players hit 60 and begin to obtain stronger gear from various sources. We will let you know when those changes are coming.
+
+Dungeons
+
+- Bind-on-Pickup rewards from encounters are now restricted to players that were present when the boss was defeated. This includes the Tribute chest at the end of Dire Maul.
+
+Items
+
+- Fixed an issue where Potion of Demon Slaying and Potion of Beast Slaying weren't granting Ranged Attack Power against Demons and Beasts respectively.
+
+- Fixed an issue where some items were not displaying the expertise they were granting the player (e.g. the 5-piece bonus on the Deathbone set). This was a visual bug that has now been fixed.
+
+- Draconic Infused Emblem no longer activates off of every Soul Link damage transfer if the damage transfer is 0.
+
+- Whitemane's Chapeau now correctly reduces the casting time of the Druid spell Revive.
+
+Professions
+
+- Tailoring
+
+Fixed a bug that prevented Pattern: Cenarion Herb Bag from being visible on Mishta's vendor list.
+
+Quests
+
+- Burning Steppes - The Black Dragonflight Molt now drops for all party members when obtained from the Frenzied Black Drake for the quest "A Taste of Flame."
+
+- Badlands - The quests "Badlands Reagent Run" now show the locations of more buzzards to obtain Buzzard Gizzards. There are also more buzzards available in the zone.
+
+December 4, 2026
+
+Classes
+
+- Hunter
+
+Developers’ notes: We’re reducing the damage done by all Hunter specs. This will also reduce their burst potential in PvP.
+
+- Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot. The tooltip for these will be updated in a future hotfix.
+
+- Damage on all ranks of Arcane Shot reduced by approximately 30%.
+
+- Hunter’s Mark now grants 90 Ranged Attack Power at max rank (was 143), with lower ranks reduced proportionately.
+
+- Trueshot Aura now grants 90 Ranged Attack Power at max rank (was 100), with lower ranks reduced proportionately.
+
+- Lone Wolf now increases damage done while the Hunter has no pet by 15% (was 20%).
+
+- Volley now has a 30 second cooldown.
+
+- Summon Hawk damage reduced by approximately 25%.
+
+Developers’ notes: This change accounts for an unintended increase to pet damage that was part of a previous fix.
+
+Dungeons
+
+- Blackmaw Hold
+
+Elder Bloodmane's Purge spell can no longer remove player buffs.
+
+Quests
+
+- Reginald Windsor is now immune to Sap and other similar effects during the quest "The Great Masquerade."
+
+December 3, 2026
+
+Classes
+
+- Fixed an issue where Dire Maul Tribute buffs were persisting through death.
+
+- Paladin
+
+Retribution
+
+Fixed an issue where Eye for an Eye was dealing damage to the Paladin's current target, instead of the target that struck them.
+
+- Fixed an issue where Eye for an Eye was dealing damage when the Paladin was critically healed by a Heal over Time effect.
+
+- Fixed an issue where the Sanctified Judgements talent was restoring more Mana than intended when talented into Benediction.
+
+- Rogue
+
+Assassination
+
+Fixed an issue where Relentless Strikes was being treated as if it were always 5/5.
+
+- Subtlety
+
+Fixed an issue where Shank's cooldowns was not properly reset by Preparation.
+
+- Warlock
+
+Demonology
+
+Fixed an issue where Demonic Aegis was causing Demon Skin and Demon Armor to fall off when entering and exiting instances.
+
+Dungeons
+
+- Stratholme
+
+Baron Rivendare now opens the outer portcullis upon his death or reset.
+
+Enemies and NPCs
+
+- Stormwind - A Stormwind Crier now informs players that great heroes of the Alliance have slain Rend Blackhand, cruel warchief of Blackrock's Dark Horde, as Major Mattingly prepares to deliver news about a certain black dragon's demise.
+
+Items
+
+- Fixed an issue where the Discombobulator Ray was not dismounting targets.
+
+Stranglethorn Fishing Extravaganza
+
+- Tastyfish schools now continue to spawn for the remainder of the event duration after all winners have been declared.
+
+Quests
+
+- "A Crumpled-Up Note" will no longer incorrectly drop for Horde players in Blackrock Depths.
+
+December 1, 2026
+
+Classes
+
+- Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina.
+
+- Health granted by bandages, food, and healing potions (including rejuvenation and discolored potions) increased by 25%.
+
+- Mana gained from drinks increased by 25%.
+
+- Developers’ notes: With the changes above, we’re increasing the health of a typical leveling character by about 25%, varying by class and gearing. We expect typical players at level 60 with dungeon or Honor gear to gain about 35% health with this adjustment. Please see the first notes in the Dungeons , Enemies and NPCs , and Player versus Player sections below.
+
+- Druid
+
+Demoralizing Roar now correctly taps targets to the Druid when cast.
+
+- Feral
+
+Fixed an issue where Feral Charge (Cat) was causing Prowl to break when the result was No Path Available or No Line of Sight.
+
+- Mage
+
+Arcane
+
+Fixed an issue where Frostfire Bolt was gaining two times the normal benefit from Arcane Blast stacks.
+
+- Fixed an issue where Blizzard was still rolling for Clearcasting activations at lower ranks and rolling twice on max rank.
+
+- Fire
+
+Fixed an issue where casting Pyroblast back-to-back caused the second Pyroblast to still benefit from your active Heating Up stacks minus 1.
+
+- Frost
+
+Fingers of Frost no longer rolls 1 time for every target struck by an Area of Effect. It now rolls 1 time per wave of Blizzard.
+
+- Developers’ notes: There is still a high likelihood that during the entire channeled duration of Blizzard that Fingers of Frost activates, but this will prevent the spamming of the proc while channeling Blizzard.
+
+- Priest
+
+Corrected an interaction where Soulstone would not trigger for a Priest with Spirit of Redemption. Soulstone resurrection should now be available after Spirit of Redemption ends.
+
+- Shadow Focus now increases the chance that your Mana Burn spell lands.
+
+- Rogue
+
+Fixed an issue where the Hack and Slash talent was failing to reapply correctly after resurrecting in a battleground.
+
+- Sap no longer has a chance to increase your weapon skill.
+
+Developers’ notes: This is changed because Sap doesn’t break stealth like it does in Classic Era.
+
+- Shaman
+
+Fixed an issue where Windfury Totem was not granting its increase to attack power on the attack.
+
+- Warlock
+
+Fixed an issue where succubus and incubus were not getting the correct spell critical strike chance.
+
+- Affliction
+
+Fixed a bug where Wrack was being pushed to player's action bars whenever they learned it or changed specializations.
+
+- Demonology
+
+Fixed an issue where players would lose their Demonic Sacrifice buff whenever they logged in and had a pet active from the Demonic Pact talent.
+
+- Destruction
+
+Fixed an issue where Bane of Havoc would fail to continue functioning under certain conditions such as changing your Bane of Havoc target while the original target was not dead, or the original target despawned with Bane of Havoc active.
+
+Dungeons
+
+- Damage done by enemies in high-level (50+) dungeons increased by 10%.
+
+- Developers’ notes: This goes along with the increase to player health noted above. Enemies in lower-level dungeons have not been adjusted.
+
+- Blackmaw Hold
+
+Blackmaw and Legashi creatures in the exterior portion of Blackmaw Hold should now properly leash at a reasonable distance.
+
+- City of Dalaran
+
+The lever to open the Sewer Grate entering the city should no longer become inactive and unable to use for long periods of time.
+
+- Dire Maul
+
+Immol'thar should no longer fail to respawn when reset.
+
+- Tsu'zee should no longer fail to respawn when reset.
+
+- Excavation Site: Wetlands
+
+Muculet Rot effect reduced.
+
+- Scholomance
+
+Rattlegore should no longer fail to respawn when reset.
+
+- Stratholme
+
+Timmy the Cruel should no longer fail to respawn when reset.
+
+- Ramstein the Gorger should no longer fail to respawn when reset.
+
+- The gates and doors inside Stratholme should now properly Close and Open when Baron Rivendare enters and leave combat.
+
+- Loot from Jarien and Sothos is now granted to the party (was lootable by the player who opened the chest).
+
+Enemies and NPCs
+
+- Damage done by all outdoor world enemies increased by 20%.
+
+- Developers’ notes: This goes along with the increase to player health noted above.
+
+- The Blackthorne's Ward buff that Blackthorne Cultists on the Summit of Eternity cast can no longer be purged by ordinary dispel effects and now correctly reduces damage taken.
+
+- Executor Asharell should no longer despawn immediately after being slain.
+
+- Furze can no longer be engaged in combat.
+
+Developers’ notes: This NPC has a quest for those who are Friendly with Timbermaw Hold.
+
+Items
+
+- The Magician's Cord purchased with Undermine Reals is now available to priests and warlocks.
+
+- Don Rodrigo's Band is no longer class restricted.
+
+- Don Julio's Band and Don Rodrigo's Band share a unique equip category, allowing players to only equip one of the two at a time.
+
+- The Plated Armorfish no longer has its Armor multiplied by Bear Form and Dire Bear Form.
+
+- Fixed an issue where some Bleed effects on items like the Barman Shanker were incorrectly flagged to interact partially with the target's armor.
+
+Player versus Player
+
+- Stamina now provides 15 health per point (was 10 health per point) of Stamina above 20 points of Stamina.
+
+- Health granted by bandages, food, and healing potions (including rejuvenation and discolored potions) increased by 25%.
+
+- Mana gained from drinks increased by 25%.
+
+- Developers’ notes: The above are a part of a larger strategy to address PvP balance concerns, specifically the quick lethality of burst damage in many PvP situations. We will continue to closely monitor PvP, as we expect to make further changes to PvP balance.
+
+- Mage
+
+Frigid Power is now categorized as Magic and can be dispelled.
+
+Professions
+
+- Cooking
+
+Pincer Bites and Skywall Souffle now require Mild Spices to craft rather than Simple Flour.
+
+- Skywall Souffle now only requires one Small Egg to craft.
+
+- Engineering
+
+The patterns for SAF-T Tabs and SAF-T Copper Bomb have been corrected to require Linen Cloth (was incorrectly a Linen Cloak).
+
+Races
+
+- Undead
+
+Touch of the Grave can no longer activate on targets affected by breakable crowd control or roots, such as Frost Nova.
+
+Quests
+
+- Tanaris - Fixed an issue where the Model 4711-FTZ Power Source would not clean up from bags after completing the quest "Tanaris Field Sampling."
+
+- Dustwallow Marsh - Fixed an issue where players could fail to spy on Jaina during the quest "The Return of the King?"
+
+November 25, 2026
+
+Classes
+
+- Druid
+
+Hurricane now correctly lands its final hit.
+
+- Balance
+
+Improved Wrath is now renamed Starlight Wrath.
+
+Starlight Wrath also reduces the cast time of Starfire by 0.1/0.2/0.3/0.4/0.5 seconds.
+
+- Improved Moonfire is now renamed Moon and Stars.
+
+Moon and Stars also grants Starfire a 50/100% chance not lose casting time when the Druid takes damage.
+
+- Improved Starfire reduced from to 2 points (was 5 points), and now grants 8/15% chance with 1/2 talent points. Druids with 3 or more points spent in this talent will have all their talent points reset and unspent.
+
+- Eclipse now also increases the critical strike chance of Wrath by 7/13/20% at all times.
+
+- Moonfury talent removed and replaced with Dreamstate.
+
+Dreamstate grants the Druid 20/40/60/80/100% of the benefit of Innervate when casting Innervate on a target other than self.
+
+- Moonkin Form now also increases Arcane and Nature damage done by 10% while in that form.
+
+- Fixed a bug where Genesis was not increasing the damage of Hurricane or the healing of Tranquility.
+
+- Hunter
+
+Fixed an issue where pets had 0% critical strike chance on melee basic attacks.
+
+- Beast Mastery
+
+Summoned Hawks now attack the target they're summoned on even if the player's pet is set to Passive.
+
+- Summoned Hawks are now dismissed when the Dismiss Pet spell is completed.
+
+- Summoned Hawks can also be dismissed by right-clicking their icon below the Hunter's portrait.
+
+- Summoned Hawks will attack your current target if they are not actively attacking a target.
+
+- Fixed an issue where Summoned Hawks had ~5% less critical strike chance than intended.
+
+- Paladin
+
+Fixed an issue where Judgements on enemies failed to refresh from attacks if they dropped below a 20 second duration.
+
+- Fixed an issue where Exorcism was not able to critically strike.
+
+- Holy
+
+Oath of Light duration increased to 60 minutes.
+
+- Rogue
+
+All Rogue Poisons and Blinding Powder are temporarily bind-on-pickup, while we work to fix a bug.
+
+- Fixed a bug where Poised was not being removed when the Rogue casts Sap or Distract while in Stealth.
+
+- Shaman
+
+Fixed an issue where Chain Lightning would not consume Clearcasting if the Shaman had both Clearcasting and 5 stacks of Maelstrom Weapon active at the same time.
+
+- Warlock
+
+Fixed an issue where pets had 0% critical strike chance on melee basic attacks.
+
+- Fixed an issue where Succubus and Incubus had 5% higher critical strike chance than intended.
+
+- Warrior
+
+Arms
+
+The Weaponmaster talent no longer fails to reapply when the Warrior dies in Battlegrounds.
+
+Dungeons
+
+- Blackfathom Deeps
+
+The Altar of the Deeps should now resume its interactability after 3 seconds and properly grant the Blessing of Blackfathom.
+
+- The Temple of Atal'Hakkar
+
+The Avatar of Hakkar should no longer fail to spawn.
+
+Enemies and NPCs
+
+- Desolace - The centaurs in Magram Village now respawn more quickly.
+
+- Duskwood - Fixed an issue where the Lost Knight would sometimes spawn inside a tree.
+
+- Riverglades - Clubtoe in Sunnyglade no longer flags players for PvP.
+
+Items
+
+- Unerring Purpose can now be sold to vendors for more than 2 copper.
+
+- The Totem of the Storm has been renamed Totem of the Maelstrom.
+
+- The Blackblade of Shahram will now correctly perform its haste buff, but only to the wielder of the Blackblade.
+
+- Fixed a bug causing Libram of Law to not affect Judgement of Command.
+
+- Fixed an issue where Chained Essence of Eranikus' was going through immunities.
+
+- The Blackhand's Breadth's trinket can no longer be resisted.
+
+- The Night Watchman's Torch can once again be used while mounted, casting spells, etc. This was an unintended side-effect of a separate bug fix. Ride on!
+
+Legacy System
+
+- Fixed a bug that caused PvP Legacy achievements to not grant credit once you have reached Exalted.
+
+- Players who complete Lord Valthalak Laid to Rest should now correctly receive Legacy credit.
+
+- Reinforce now correctly reduces the amount of durability lost by 8/16/24/32/40%.
+
+- Fixed a bug where The Quick and the Dead was not causing Shadowform, Moonkin Form, Travel Form, and Trueshot Aura to be free, as intended.
+
+Player versus Player
+
+- Alterac Valley
+
+Storm Crystals and other Alterac Valley lootable quest items are no longer mailed to players if left unlooted.
+
+- Developers’ notes: We’ve seen that players in Alterac Valley were frequently completing the battleground without capturing the objectives, so we’ve made some adjustments to incentivize a focus on the objectives rather than rushing to kill the enemy faction’s General. The intent with these adjustments is for Honor gains to be relatively the same and reputation to be increased per match, so that it feels more meaningful even with longer match lengths. Additionally, the difficulty of enemy creatures inside Alterac Valley has been lower than intended, so we’ve increased that, and we’ve made some adjustments to how the Warmasters/Marshals and Faction Generals behave to improve their sturdiness.
+
+- Reputation and Honor from killing the enemy faction General has been significantly reduced. The reputation from objectives (Towers, Graveyards, and Mines) has been increased to compensate. Honor from these objectives has been slightly increased as a redistribution.
+
+- Reputation from killing enemy NPCs has been increased.
+
+- Reputation gained by defeating Lieutenants has been significantly increased.
+
+- Shortened the threshold for a “long match” bonus reputation to 20 minutes (was 60 minutes in Era and prior to today’s adjustments). This results in significant reputation earnings when you hold graveyards and mines at the end of long matches.
+
+- Damage and Health has been increased for all enemy creatures in Alterac Valley.
+
+- Warmasters/Marshals will now leash if they leave their respective rooms, and they now aggro from further away.
+
+- Generals and Warmasters/Marshals all are stronger if the objectives are present. This buff lasts for 20 minutes and starts with 4 stacks. Each objective taken removes a stack.
+
+- Generals now deal more damage.
+
+- Fixed a bug where some Generals were not as powerfully defensive as intended.
+
+- Generals now have increased stealth detection.
+
+Professions
+
+- Enchanting
+
+The Revelation weapon enchant no longer rolls its proc chance for every target struck by an area of effect spell. It now rolls once per wave.
+
+- The Revelation enchant no longer affects the entire duration of channeled spells.
+
+Races and Reputations
+
+- Gnomes, Humans, Night Elves, and Dwarves can no longer go to war with the Kirin Tor.
+
+- Dwarves can no longer go to war with the Wildhammer Clan. Been there, done that.
+
+Riding
+
+- Paladins and Warlocks should now be granted their Journeyman Riding Skill when completing one of the following quests.
+
+“Justice and Retribution” (Forsaken Paladins)
+
+- “Judgment and Redemption” (Dwarf and Human Paladins)
+
+- “Dreadsteed of Xoroth” (All Warlocks)
+
+- Any player who has already completed these quests can speak with the following NPCs to get a special gossip option to allow them to learn Journeyman Riding for free.
+
+Danitha Morr in Bandarion Keep (Forsaken Paladins)
+
+- Lord Grayson Shadowbreaker in the Stormwind Cathedral (Alliance Paladins)
+
+- Zevrost at the Cleft of Shadow in Orgrimmar (Horde Warlocks)
+
+- Ursula Deline at the Slaughtered Lamb in Stormwind (Alliance Warlocks)
+
+Quests
+
+- Mount Hyjal - Explosive Runeshard should no longer dramatically increase the damage of Mortal Strike used by Felguard Sentinel on “Blind Vengeance”.
+
+- Hunter - The Horde version of "Saving the Best for Last" can now be properly completed.
+
+- Fixed a bug that prevented Encrypted Twilight Texts from dropping in Silithus for the quests "Secret Communication", "True Believers", and "Still Believing".
+
+Developers’ notes: The repeatable "Encrypted Twilight Texts" for Cenarion Circle reputation is intentionally unavailable, but you can do "Still Believing" for a chance at recipes from the mail reward that is delivered later.
+
+- Searing Gorge – Players on "STOLEN: Smithing Tuyere and Lookout's Spyglass" will find that the Dark Iron have recruited additional Steamsmiths to support their efforts.
+
+- Western Plaguelands - The Scarlet Illusion granted during the quest "Scarlet Subterfuge" now lasts an hour (was 30 minutes).
+
+November 23, 2026
+
+Classes
+
+- Druid
+
+The 4-piece Feralheart set for Druids now correctly grants 4 Energy regeneration every 1 second for 5 seconds.
+
+- Priest
+
+Mind Vision should no longer proc effects.
+
+- Shadow
+
+Fixed an issue where Dark Inspiration was not granting the correct amount of %Spirit increase if Mind Flay was used to activate it.
+
+- Fixed an issue where Chastise was not usable in Shadowform.
+
+- Warlock
+
+Destruction
+
+Fixed an issue where Intensity was not working on Incinerate.
+
+- Warrior
+
+Fixed an issue where players could have and use Mortal Strike from their spellbook, even without the Mortal Strike talent. This does not remove it from their spellbook but prevents it from being used without the talent point spent.
+
+Dungeons
+
+- Uldaman
+
+The Obsidian Sentinel drops loot as intended.
+
+Items
+
+- The Filcher's Cowl no longer has a level requirement.
+
+Professions
+
+- Cooking
+
+Boiled Clams, Clam Chowder, Goblin Deviled Clams, Giant Clam Scorcho, Undermine Clam Chowder, and Clam Linguine each now offer the correct Well Fed bonuses and have been recategorized in the recipe list under "Stamina Food".
+
+- Murloc Fin Soup has had its recovery and Well-Fed amounts increased to the next tier of food, bringing it closer to other food of that level.
+
+- Engineering
+
+Fixed a bug that caused Goblin Engineer's Renewal Gift and Gnome Engineer's Renewal Gift to appear as broken, unusable question marks in the inventory.
+
+- Fixed a bug that prevented "The Mortar: Reloaded" recipe from being learned upon learning the "Goblin Mortar" recipe.
+
+- Leatherworking
+
+Fixed a bug that prevented Pattern: Centaur Hoofwarmers from being learnable.
+
+Quests
+
+- Riverglades - Dunston Willis once again runs near the end of the escort "Dunston Checks Out."
+
+- Wetlands - After further study, the quest "For Further Study" now has rewards.
+
+- Wetlands - The quest "Uncovering the Past" now rewards Ironforge reputation.
+
+- Wetlands - The quest "Gleaning Our Future" now rewards Ironforge reputation.
+
+Races
+
+- Fixed an issue where Wisp Form could be applied to players while they were alive.
+
+Spells
+
+- Fixed an issue where a few spells and abilities were causing more weapon procs than intended.
+
+- Fixed an issue where World Buffs would fall off when changing areas. They will still fall off when entering raid instances.
+
+- Fixed an issue where Fengus' Ferocity was granting twice as much Spell Power as intended.
+
+- Fixed an issue where Darkmoon Faire buffs were granting twice as much power as intended.
+
+November 20, 2026
+
+Classes
+
+- Rogue
+
+Combat
+
+Blade Flurry will now correctly cause Shank's damage to hit an additional target.
+
+- Warlock
+
+Demonology
+
+Fixed a bug where the effects of the Demonic Aegis talent could be snapshotted into your Demon Armor or Demon Skin and then untalented to retain the effects. Demonic Aegis and Demon Skin are removed when your talents are unlearned.
+
+Dungeons
+
+- Players can now reset and enter each dungeon a maximum of 5 times per hour (was 10).
+
+- Blackrock Spire
+
+A rebel stone pillar should no longer trap unsuspecting adventurers.
+
+Enemies and NPCs
+
+- Orgrimmar - Mayhoa Skyhoof no longer has glowing eyes.
+
+Items
+
+- Stormshroud Armor 3-piece bonus changed to a 3% chance (was 4%) on melee attack of restoring 18 energy (was 30).
+
+Professions
+
+- Toron Rockhoof has repaired his forge and anvil in Summit of Eternity and they should now be usable for blacksmithing and smelting.
+
+Quests
+
+- The Hinterlands - Witch Doctor Ti'ik now drops multiple copies of his head when killed by a group that have the quest "Witch Doctor Ti'ik." It be da voodoo, mon.
+
+- Feralas - Fixed an issue where Perfect Yeti Hide could drop again while you’re already on the quest it starts, "Perfect Yeti Hide."
+
+- Tanaris - Gor'marok now respawns more quickly for the quest "The Dunemaul Compound."
+
+- Riverglades - Dunston Willis no longer runs partway through the quest "Dunston Checks Out."
+
+User Interface
+
+- Resolved an issue that caused some players to see fewer groups than intended when looking for a group.
+
+November 19, 2026
+
+Camping
+
+- Seed Hybridizer has been re-enabled.
+
+- Seed Hybridization now has adjusted values, as well as a chance of failure when combining seeds.
+
+- Scarce Herb Seeds are no longer able to be used in the Seed Hybridizer.
+
+Classes
+
+- Paladin
+
+Retribution
+
+Two-Handed Weapon Specialization now correctly increases all Holy Damage you deal while a two-handed weapon is equipped.
+
+Dungeons
+
+- City of Dalaran
+
+Shade of the Archmage should no longer despawn immediately upon entering combat.
+
+- The Shaper’s Terrace
+
+Vitrix's Poison Shock now deals less damage.
+
+Enemies and NPCs
+
+- Shimmering Flats - Fixed a Silithid Hive Drone that would stuck under the world near the Rustmaul Dig Site.
+
+- Riverglades – Fixed a bug preventing Mosh'gra’s from ever dropping rare loot.
+
+Items
+
+- Motes of Unstable Magic are now soulbound.
+
+- Squall-breaker's Potion can now be deleted.
+
+Quests
+
+- Booty Bay - Rix Xizzix should no longer incorrectly provide access to a strange tome after completing the quest “Rift Away”.
+
+- Alterac Mountains - Fixed an issue where players could not obtain a new Ensorcelled Parchment while on the quest "Stormpike's Deciphering" if destroyed from their inventory.
+
+- Resolved an issue with "Hunting for Ectoplasm" quest where the wrong creature type was used to gather ectoplasm.
+
+Races
+
+- Skyborne
+
+Fixed an issue preventing the Skyborne from being able to receive the Honored reputation 10% gold discount on their Apprentice and Journeyman Riding skills sold by Genn Fairweather on Zephras Isle.
+
+- Tauren
+
+Cultivation should now succeed more reliably when used on herbs you have the Herbalism skill for.
+
+- Fixed a bug that prevented Cultivation from working correctly with Purple Lotus.
+
+November 17, 2026
+
+Camping
+
+- Mounted Players will no longer be permitted to sleep while saddled up atop the Cozy Sleeping Bag.
+
+- Cozy Sleeping Bag can now be placed in specific locations, like hunter traps.
+
+- Cozy Sleeping Bag will now provide a Resting aura indicating when you are within its area of effect.
+
+Classes
+
+- Might of Stormwind and Warchief's Blessing should now always correctly cancel on death.
+
+- Might of Stormwind and Warchief's Blessing are no longer applied to non-players.
+
+- Shaman
+
+Fixed an issue where Flurry incorrectly lost stacks when Windfury totem attacks landed.
+
+Dungeons
+
+- Upper Blackrock Spire
+
+Corrected an issue causing enemy health and damage to be significantly lower than intended.
+
+- Developers’ notes: This should bring UBRS back in line with its intended difficulty, and it again requires a full complement of diligent players to complete.
+
+Enemies and NPCs
+
+- Thousand Needles - Fixed an issue where a Pesterhide Snarler or Needles Cougar could spawn inside a rock.
+
+- Thousand Needles - Fixed an issue where a Gravelysnout Digger or Surveyour could path inside a rock.
+
+Items
+
+- Shadow Priests can now hold a Night Watchman's Torch.
+
+- Escape Plan now has correct range and damage values.
+
+- Corrected Whiteout Staff and Crackling Staff so that they have the same stats: 25 Stamina, 25 Intellect, 74 Spell Power from Weapon damage.
+
+- Paladin
+
+Soulforge Armor (upgraded Dungeon Set for tanks) now has Spell Power (was Strength).
+
+- Developers’ notes: We are leaning more into Paladin tanks favoring Spell Power as their primary stat for dealing damage.
+
+Legacy
+
+- Reagent Economy should no longer randomly stop working.
+
+Player versus Player
+
+- Fixed an issue allowing players to mount up in the starting rooms in Warsong Gulch.
+
+- The Battle for Alterac Valley quests now require level 58 to accept.
+
+Professions
+
+- Fixed a bug that allowed for certain Waylaid Crate conversions to reward an obsolete turn-in item. Players affected can now turn these crates in for the intended reward.
+
+- Various Paletusks can no longer be pickpocketed
+
+- Blacksmithing
+
+The quest "The Old Ways" now grants the Orcish War Leggings recipe via an item. Players who did not receive their recipe, or lose it, can acquire a replacement from Sumi inside the nearby blacksmithing hut once the quest is completed.
+
+- Bronze Mace is now Bind on Equip (was unbound). This also allows it to be added to the Transmog Collection.
+
+- Craftsman's Writ: Golden Scale Gauntlets now correctly directs players to the completion NPC when ready to turn-in.
+
+- Herbalism
+
+Fixed a bug that prevented Cultivation from working correctly on Mageroyal.
+
+- Wildflowers for the quest "Her World" will no longer be tracked by Find Herb unless you are on the quest.
+
+- Skinning
+
+Skinners can no longer skin a few creatures that typically are not skinnable.
+
+Quests
+
+- A bin of mail has been discovered in SI:7 quarters and Mathias Shaw can now give rogues the letter that they've been expecting for "The Manor, Ravenholdt".
+
+- "Show Them How It's Done" can now be properly seen on your map.
+
+- Questing players should now encounter more Fen Creepers in Wetlands for “Blisters on the Land”.
+
+- Quest "Step One: Rock" rockpiles will now be tracked via Find Minerals (was Find Treasure) while on the quest.
+
+- There are now more Gravelsnout Diggers and Surveyors available for the quest "A New Ore Sample". You may take ore sample, but we strongly advise you do not take candle.
+
+- Shen'dralas
+
+Repairing pylon objectives for "Powering the Pylons" is now shared with nearby party members.
+
+- The Depleted Crystal Heart for the quest "Heart of Crystal" now drops for all players in a party.
+
+- Rokren for the Gelkis escort quest "Going Home" has had his escape speed reduced.
+
+- Miners can now track “Spectral Iron Ore”.
+
+- Spectral Iron Ore spawn rate increased.
+
+- Reduced the frequency that Bristleback Skullcrushers cast their abilities.
+
+- Reduced the frequency that Decrepit Pylon Protectors cast their abilities.
+
+- Summon Undead Ravager cast by various necromancers can now be interrupted.
+
+- The quest "Agamaggan's Blood" is no longer a Dungeon Quest and can be completed in the elite area outside of Razorfen Downs.
+
+User Interface
+
+- Fixed a bug preventing players’ ignore lists from persisting through logging out of the game.
+
+- Fix a UI bug with Master Swordsmith, Master Axesmith, Master Hammersmith.
+
+November 16, 2026
+
+Camping
+
+- The Fishing Rack now provides lures for everyone.
+
+- Bloated Fish caught from the Fishing Rack effect have had their drop chance increased and their loot tables adjusted accordingly.
+
+Classes
+
+- Druid
+
+Fixed an issue where ranks of Wild Growth were not going on cooldown.
+
+- Balance
+
+Fixed an issue where the Genesis talent was not increasing the damage of Pounce's bleed.
+
+- Priest
+
+Fixed an issue where Dark Inspiration was stacking if there were multiple Shadow priests in the same party.
+
+- [With scheduled weekly maintenance] Vampiric Embrace healing is now based on 10% of the Shadow damage done by the casting Priest (was 20%). The casting Priest receives 100% increased healing from this effect.
+
+Developers’ notes: This change results in no difference for Priest solo play.
+
+- Rogue
+
+Rogue Poison ranks can no longer go above the maximum rank.
+
+- Fixed an issue where using Shank on a target that didn't have your combo points active on them would remove your combo points on other targets, even if Boot Knife wasn't talented.
+
+- Shaman
+
+Fixed an issue where Windfury Totem attacks were ignoring armor and had no internal cooldown.
+
+- Fixed an issue causing Windfury Totem extra attacks to not generate Rage.
+
+- Fixed an issue where Mutilate and Execute would have an extra attempt to activate Windfury Totem.
+
+- Fixed an issue where Shield Slam, Shield Bash, and Shieldworn empowered Holy Strikes could attempt to activate Windfury Totem.
+
+- Enhancement
+
+Fixed an issue where Maelstrom Weapon could benefit two casts.
+
+- Fixed an issue where the Thundering Strikes talent required a weapon equipped to grant its critical strike chance.
+
+- Warrior
+
+Fixed an issue that prevented the Revered Champion from offering Legacy of Valor to qualified Warriors.
+
+- Fury
+
+Fixed an issue where Unbridled Wrath was not activated by Cleave or Heroic Strike.
+
+- Fixed an issue where Flurry stacks were consumed by Cleave or Heroic Strike.
+
+- Fixed an issue where Reckless Swings was not activated by Cleave or Heroic Strike.
+
+- Reckless Swings adjusted in the cooldown manager for tracking.
+
+Dungeons
+
+- The Drowned City
+
+Captain Dreadrise is no longer immune to stun effects.
+
+- The rare spawn "Pyromancer" Braxton is now less focused on his duties and will respond to combat.
+
+- The Abyssal Bubble summoned by Captain Dreadrise can no longer block, dodge or parry.
+
+- Sunken Temple
+
+Fixed an issue that stopped the Atal’alarion serpent statues in the Pit of Refuse to become non-interactive if activated in the wrong order.
+
+Items
+
+- Formula: Enchant Boots - Speed from reputation is now bind-on-pickup, as intended.
+
+- Outrider's Gloves now work correctly.
+
+- The Violet Tragan no longer breaks crowd control effects.
+
+Player versus Player
+
+- Dying in Arathi Basin Gold Mine should no longer port you to a graveyard in Riverglades.
+
+Quests
+
+- The drop rate of "Blood Red Bandanas" has been increased.
+
+- Resolved an issue where Witch Doctor Zum'rah may not spawn properly during "The Talisman of Kazdor".
+
+- Scout prisoners in Twilight's Shroud will now grant credit for “No Soldier Left Behind” for the entire party.
+
+- Vale Screamers have found a new home on the Isle of Dread coastline for “Screecher Spirits”.
+
+- The repeatable quest “Water Pouch Bounty” no longer grants experience.
+
+- Fixed an issue that could halt progress on the Theramore quest "The Return of the King?".
+
+November 13, 2026
+
+Classes
+
+- Fixed a bug causing players to have no diminishing returns against creature stuns.
+
+- Fixed a bug causing players to have no diminishing returns when using stuns against creatures.
+
+- Druid
+
+Restoration
+
+Fixed a bug incorrectly allowing Wild Growth to be cast while moving.
+
+- Wild Growth spell healing coefficient increased to 6.6% (was 3.3%).
+
+- Mage
+
+Frost Nova is now correctly broken by damage from procs and damage from Blizzard.
+
+- Paladin
+
+Judgement of Command now activates on-hit effects and counts as a melee attack.
+
+- Developers’ notes: All other judgements will continue to be considered Ranged attacks. This matches Command's uniqueness across the Judgements, where it was the only one considered a Melee attack. All other seals were considered Spells, but in WoW: Forever they are being considered Ranged attacks.
+
+- Priest
+
+The Legacy Perk The Quick and the Dead will now correctly reduce the Mana cost of Divine Spirit.
+
+- Shaman
+
+Windfury Totem is now correctly activated by all melee abilities even if it doesn't involve your main hand weapon.
+
+Developers’ notes: Strikes from abilities that involve your offhand weapon like Whirlwind or Mutilate do not have a chance to activate Windfury. The main-hand strike from those abilities still does.
+
+- Warlock
+
+Siphon Life Rank 1 can no longer be cast while silenced.
+
+- Warrior
+
+Fixed an issue where Berserker Rage was not removing Sap.
+
+Dungeons
+
+- Killing enemies in dungeons now awards zero experience to all party members if the level of the enemy is trivial to the level of one or more of the party members.
+
+- The Deadmines
+
+Sneed should now properly eject if the Sneed's Shredder is stunned when reaching 0% health.
+
+- The Drowned City
+
+Non-boss enemies now respawn 2 hours after being killed (was 1 hour).
+
+- Stratholme
+
+Defeating Balnazzar should now correctly count toward the Legacy Challenge Master Spelunker .
+
+Enemies and NPCs
+
+- Gnomeregan - Techbot's respawn time reduced for the quest "Save Techbot's Brain!"
+
+- Badlands - Lesser Rock Elemental spawns should now appear more frequently.
+
+- Eastern Plaguelands - Fixed an issue that caused enemies to sometimes aggro unexpectedly in Stratholme and Eastern Plaguelands, particularly when resurrecting.
+
+- Mulgore - Quillboar spawning rates have been reduced in the starting area and should now be less aggressive.
+
+- Mulgore - Venture Co. spawn rates have been reduced in the starting area and should now be less aggressive.
+
+- Blasted Lands - Nethergarde Keep guards no longer drop loot and should have behavior consistent with other guards.
+
+- Stranglethorn Vale - Tiger, panther, and raptor spawns should now appear more frequently.
+
+- Zephras Isle - Nyalah Brightfire in Valanaar should now provide a more extensive array of cooking supplies for aspiring culinary artists.
+
+Items
+
+- Gloves of Holy Might now have the correct text description. Gloves of Holy Might is now only activated by spells and abilities that are harmful and deal damage.
+
+- The Glimmering Mithril Insignia trinket no longer requires the ability to wear Mail armor.
+
+- Fixed an issue where Cloak of the Fleshborer had no texture.
+
+- Taran Icebreaker now correctly behaves as a 2-handed Mace (was incorrectly behaving as a 1-handed Mace).
+
+- Darkspear signet rings have had their Mp5 corrected and now match Alliance-equivalent rings.
+
+- Everstaring Abomination Eye’s Spirit stats corrected.
+
+- The Bad Hat no longer provides an incorrect amount of spell power.
+
+- The Souvenir Sea Shell’s stats have been corrected.
+
+- Blessed Band of Light’s Hit stat has been removed.
+
+- Channeler's Ring now has Spell Power (was Spirit).
+
+Developers’ notes: Players may exchange their Blessed Band of Light for a Channeler's Ring if they wish to. Until raids open, this exchange will be the first item on Pix Xizzix's vendor list if you have a Blessed Band of Light. This exchange cannot be reversed.
+
+Quests
+
+- Fixed an issue during the quest "The Talisman of Kazdor" where rogues would enter the wrong version of Zul'Farrak.
+
+- Deadwood Key, Drop of Stolen Life, Ring of the Fallen Soldier, Venom-dripping heart, and Blackthorne Intelligence should now drop for all players in the party who have the associated quest(s).
+
+- On "A Quick Grocery Run", Skonk's list can be read by everyone.
+
+- Pix Xizzix's weekly dungeon quests are now properly removed from the quest log on weekly reset.
+
+- When you’re "Coyote Huntin'", Sootfur's pelt should now be shared for all members of your party.
+
+- The Crow Effigy should now be visible if you meet the quest requirements to interact with it on Mount Hyjal.
+
+- Unstable Package should no longer have a chance to proc while on a taxi during “Crate Expectations” and the misfire damage has been reduced.
+
+- Fixed a bug that caused a player picking up the quest "Return to the Port" to delete nearby players' quest items for "The Cook in the Cage".
+
+- Doomguard Xarkul kill credit should now be granted to healers who assist Yashiro on “Yashiro’s Windwalk”.
+
+- Riverglades - Resolved an issue with Jezap Jinglesprocket refusing to offer quests to players attempting the Bloodmaster's Ring.
+
+- Feralas - Fixed several issues during the quest "Gordunni Cobalt."
+
+- Riverglades - "Gaseous Gold" now denotes the correct amount required for the quest.
+
+- Riverglades woodpiles are no longer lootable when not on the associated quests.
+
+- Undercity and Stormwind - Fixed an issue where Owen Thadd and Garion Wendell would refuse to accept any books. Our outstanding library fees have been paid and we're all back in good standing!
+
+Stranglethorn Fishing Extravaganza
+
+- Improved the weekly fishing tournament by greatly increasing the number of players per ruleset who can win.
+
+Developers’ notes: We continue to work on performance issues with the tournament, and we will deploy additional fixes in the weeks to come.
+
+User Interface
+
+- Fixed a bug that caused Action Bar settings to reset every time players who acquired Secondary Talents logged out of the game.
+
+November 11, 2026
+
+Classes
+
+- Druid
+
+Feral
+
+Rend and Tear now works on Pounce Bleed.
+
+- Hunter
+
+Fixed an issue where Volley was activating procs.
+
+- Fixed an issue where Volley would continue to channel even when the Hunter had started moving.
+
+- Paladin
+
+Judgement changed to now be considered a Ranged Attack. This means it no longer counts as a Melee attack for the purposes of item and effect procs and uses the Paladin's Ranged Hit chance.
+
+- Retribution
+
+With the fix to Windfury Totem activating from Holy Strike, we have changed Unsealed Fury. Unsealed Fury no longer generates echoes from Windfury Totem attacks.
+
+- Priest
+
+Confounding Flash (Gnome) can now correctly be used while in Shadowform.
+
+- Holy
+
+The Twilight Focus talent will now correctly work while in Shadowform.
+
+- Shaman
+
+Fixed a bug where Flametongue Totem Rank 2 was not working.
+
+Customer Support
+
+- The Item Restoration service has been disabled while we investigate and address a critical bug.
+
+Enemies and NPCs
+
+- Riverglades - Significantly reduced the amount of damage dealt by the Twilight Enforcer's "Smash" ability.
+
+- Riverglades - Lowered the damage dealt by Executioner Morg.
+
+- Riverglades - Twilight Forgemaster's "Mark of Flames" now increases damage dealt by 50 (was 1000).
+
+Items
+
+- Bloody Claws of Attack now correctly add +1 Fist/Unarmed Weapon skill.
+
+- Earthen Silk Slippers no longer give more spell damage than intended.
+
+Professions
+
+- Tailoring
+
+Adjusted the required materials and slot size of several bags that were unintentionally smaller than intended.
+
+Red Mageweave Bag now requires 5 bolts of mageweave (was 4 bolts) and is now 14 slots.
+
+- Green Silk Pack now requires 5 bolts of silk (was 4 bolts) and is now 12 slots.
+
+- Black Silk Pack now requires 6 bolts of silk (was 5 bolts) and is now 12 slots.
+
+- Green Woolen Bag now requires 5 bolts of wool (was 4 bolts) and is now 10 slots.
+
+- Red Woolen Bag now requires 5 bolts of wool (was 4 bolts) and is now 10 slots.
+
+Quests
+
+- Western Plaguelands - Players should now be able to properly interact with the Command Tent while on the quest "Scarlet Diversions".
+
+- Arathi Highlands - Fixed an issue where the Witherbark Mallet did not function, preventing players from proceeding to “The Giant in the Den”.
+
+- Feralas - Fixed an issue where the Cage Door for the quest "Freedom for All Creatures" would not reset. It feels wrong to close it, but...
+
+World
+
+- Fixed a bug that prevented the ability to mount in named areas of Shen'dralas.
+
+November 10, 2026
+
+Classes
+
+- Druid
+
+Fixed an issue where Omen of Clarity could not activate after swapping specializations.
+
+- Restoration
+
+Nature's Swiftness now also makes Wild Growth instant.
+
+- Hunter
+
+Fixed a bug where Pets erroneously had 150% of their normal health. This is now corrected to 115% of their normal health.
+
+- Arcane Shot mana cost changed to 11% of base Mana for all ranks of Arcane Shot.
+
+Developers’ notes: This means the Mana cost on all ranks will always be the same and rise gradually with level. Overall Mana cost at levels 6 and 60 are nearly identical to before this change, and slightly lower for levels in-between.
+
+- Beast Mastery
+
+Summon Hawk Mana cost changed to 11% of base Mana for all ranks of Summon Hawk, same as Arcane Shot.
+
+- Melee damage dealt by the Hawk pet increased by about 80%.
+
+- Paladin
+
+Redoubt can now be tracked in the Cooldown Manager.
+
+- Priest
+
+Fixed an issue where the Revelation enchant was activated by Vampiric Embrace healing.
+
+- Holy
+
+Fixed an issue where Holy Nova was not correctly unlearend when untalenting from the spell.
+
+- Shaman
+
+Maelstrom Weapon can now be tracked in the Cooldown Manager.
+
+- Weapon imbues and Weapon totems can now be used at the same time.
+
+Developers’ notes: For example, this means the Shaman can benefit from Windfury Weapon and Windfury Totem at the same time, granting their attacks a chance to activate both.
+
+- Enhancement
+
+Stormstrike damage reduced to 100% weapon damage (was 150%), and cooldown increased to 8 seconds (was 6 seconds).
+
+- Mental Dexterity: Intellect to Attack Power conversion ratio reduced to 33/66/100% (was 50/100/150%).
+
+- Maelstrom Weapon now grants 20% reduced cast time and Mana cost per application at all ranks (was 4/8/12/16/20% reduced cast time and Mana cost), and chance to activate now increases with rank and activates 6/7/8/9/10 times per minute (was 20 times per minute regardless of rank).
+
+- Maelstrom Weapon tooltip updated to display the Shaman's % chance to activate it based on their Main Hand Weapon's speed. For example, if the Shaman has the 5 points into Maelstrom Weapon and has a 3.6 speed weapon it will display a 60% chance to activate on swing, compared to if the Shaman is wielding a 2.0 speed weapon it will display a 33% chance to activate on swing.
+
+- Developers’ notes: Beta changes to Enhancement Shaman, alongside the Shock and Lightning Bolt changes aimed at Elemental Shaman, caused Enhancement to favor Spell Power and Intellect gear too heavily. While that gearing direction is not inherently a problem, it also pushed Enhancement away from Windfury, which we believe should remain at the heart of the specialization’s fantasy and gameplay. We want to make this adjustment now because it has significant implications for gearing in the upcoming raid. Addressing it before the raid opens will help prevent players from pursuing and winning highly contested items that could become much less valuable after a later change. With that in mind, many of these changes reverse the Beta adjustments aimed specifically at Enhancement and move the specialization in a more Windfury-friendly direction. We believe this better serves both Enhancement’s core fantasy and its intended gearing.
+
+- Warlock
+
+Fixed a bug causing the Succubus whip sound to play much too often.
+
+- Imp base damage of the first 4 Ranks of Imp's Firebolt increased, and base Imp Health increased by ~15%.
+
+- Voidwalker base Health increased by ~15%.
+
+- Incubus base Health increased by ~15%.
+
+- Succubus base Health increased by ~15%.
+
+- Affliction
+
+Soul Siphon now grants increased effect to your Drain Life, Drain Soul, and Wrack spells by 4/8/12% per each of your Corruption, Siphon Life, and Bane of Agony spells active on the target, up to a maximum of 36% (was any Affliction spell).
+
+- Wrack damage reduced by 30%.
+
+- Wrack no longer increases the damage of the Warlock's periodic effects on the target.
+
+- Wrack tears the target apart from within for 6 seconds, inflicting Shadow damage every 1 second. While channeling, your Siphon Life, Corruption, and Bane of Agony effects on the target deal their periodic damage 100% faster.
+
+- Developers’ notes: Wrack speeds up how often your periodic effects deal damage, not how long they last. Bane of Agony still lasts its full 24 seconds, but while Wrack is channeled on the target, it deals damage twice as often. Why this change? Besides being unique, interesting, and more viscerally satisfying to see numbers pop up more often as Affliction - it fixes an issue that the previous design of Wrack had. Previously, Wrack increased periodic damage by a percentage, so if you stopped channeling just before a periodic effect dealt damage, that effect gained 0 benefit from the Wrack you just ended. Now Wrack speeds up your periodic effects while channeled, and the time it skips is kept after Wrack's channel ends or is interrupted. For example, if you channel Wrack for 1 second during a 3-second Corruption tick, Corruption advances 2 seconds instead of 1, so its next tick lands 1 second later instead of 2, even if you stopped channeling Wrack.
+
+- Destruction
+
+Bane of Havoc - fixed a bug where this ability was not incurring a global cooldown.
+
+- Warrior
+
+Arms
+
+Sweeping Strikes no longer loses charges if no second target is hit.
+
+Enemies and NPCs
+
+- Shatterspear Trolls no longer grant XP on kill. They're dancers, not fighters!
+
+- Innkeepers now provide better responses when asked “Tell me about the dungeons I can explore”.
+
+Items
+
+- All racial vendor mounts are now Bind-on-Pickup.
+
+- Sparklance Wand now does Arcane damage (was Nature damage).
+
+- Rage of the Storm (Shaman quest reward) now has 16 Strength (was 16 Intellect), and weapon speed decreased to 3.6 (was 3.2 seconds).
+
+- Reduced the price vendors pay for some crafted armor items from Leatherworking, Tailoring, and Blacksmithing.
+
+Developers’ notes: The adjusted items were all bind-on-pickup items that a player was intended to craft only once for themselves.
+
+Professions
+
+- Alchemy
+
+Minor Arcane Elixir sell value reduced to 5 copper (was 25 copper).
+
+- Corrected the name of "Recipe: Elixir of Greater Firepower" to "Recipe: Elixir of Holy Power", and the elixir's aura is now called "Holy Power".
+
+- Blacksmithing
+
+Coarse Grinding Stone now provides skill-ups to 90 (was 75).
+
+- Cooking
+
+Journeyman Campfire Kit now requires Cooking 90 to place, matching its recipe skill requirement (was Cooking 140).
+
+- Enchanting
+
+Arcane Salvager now requires the Runed Golden Rod tool to craft (was Runed Truesilver Rod).
+
+- Arcane Salvager now correctly applies its disenchanting bonus to lower-level enchanters.
+
+- Enchant Boots - Lesser Spirit and Enchant Bracer - Lesser Spirit now correctly give their stated bonus to Spirit (was Resist All).
+
+- Engineering
+
+Iron Grenades vendor price reduced to 1 silver 25 copper (was 5 silver).
+
+- Swiftstrike Shot and Swiftfeather Arrow are no longer Bind-on-Pickup.
+
+Developers’ notes: These are not available until raids unlock, but we want to make sure this change is known, because it may influence profession choice. These were not intended to be Bind-on-Pickup.
+
+- Fishing
+
+Fixed a condition mismatch that sometimes caused Fishing Racks to fail to provide lures to eligible players.
+
+- Developers’ notes: We are aware there are other ongoing issues with the Fishing Rack, including other situations that result in "There is no loot" errors.
+
+Quests
+
+- Most quests level 48 and higher now additionally reward gold.
+
+Developers’ notes: WoW Forever does not include the XP-to-gold conversion for level 60 quests that was added to original WoW just before the release of the original Burning Crusade. We felt that it would be inappropriate for WoW: Forever players to be compelled to save up quests as they approach level 60 and then not turn them in until they transformed into a great profit. This change brings high-level quests in-line with the rest of questing in WoW: Forever, with the goal of giving players a good reason to complete those quests while leveling up to 60 and thereafter. Quests that were not affected by this change include those that already reward valuable items, repeatable quests, and those that don’t provide significant rewards because they’re quick, easy, or trivial to complete.
+
+- Fixed an issue for the "Call of Water" quests where the events of the final quests would not play out properly consistently.
+
+- Fixed an issue where Sovik would not offer the quest "Chief Engineer Scooty" after selecting his gossip option.
+
+- Fixed multiple issues with the quest "Helping Hands."
+
+- Zephras Isle - “Camping 101: Herbalism” now completes in Shen'dar Village instead of Valanaar.
+
+- The Broken Frond of Celastrus quest item dropped by “Celastrus the Bitter” should now properly drop for all eligible members of the party.
+
+- Feralas - Fixed an issue where players could not start the quest "Rescue OOX-22/FE!".
+
+- Riverglades - There are now significantly more Glade Vipers available for the quest "Poison Tips."
+
+- Duskwood - There are now more Nightbane Vile Fang and Nightbane Tainted Ones available for the quest "Worgen in the Woods."
+
+- Fixed an issue where Murloc Tideskimmers would not drop the Saltwater Murloc Eyes for the quest "A Taste of the Sea". Mmmmm, murloc eyes.
+
+World
+
+- Fixed issues causing players to be sent to an incorrect graveyard when they died.
+
+- Fixed an issue where the denizens of Pyrewood Village would not spawn around Dawn and Dusk for periods of time. Probably nothing to worry about; the villagers seem fine and love howling at night.
+
+November 9, 2026
+
+Classes
+
+- Druid
+
+The Cooldown Manager no longer shows Berserk, and now correctly shows Lacerate when learned.
+
+- Idol of Ferocity no longer lists Mangle as an ability it discounts.
+
+- Feral
+
+Fixed an issue where Feral Charge (Cat) was not putting the Druid in combat right away.
+
+- Fixed an issue where Natural Instinct was not applying correctly to Lacerate or Pounce.
+
+- Fixed an issue where the Pounce Stun debuff was not showing in the enemy debuffs while active.
+
+- Hunter
+
+Vulgara the Insatiable and the Shrieklings of Zephras should now belong to the correct hunter pet families.
+
+- Fixed an issue causing Hunters to sometimes aggro enemies from very far away by targeting them.
+
+- Mage
+
+Flamestirke's ticks on the ground no longer incorrectly consume clearcasting.
+
+- Arcane Concentration's activation chance now correctly splits across the cast and every bolt (was granting 10% on cast and per bolt).
+
+- Paladin
+
+Fixed an issue where Consecration could stop dealing increased damage to enemies if targets inside of the Consecration despawned previously.
+
+- Fixed an issue where Cooldown Manager wasn't showing Seals correctly.
+
+- Priest
+
+Shadowform no longer breaks when casting Fear Ward.
+
+- Power Infusion will now correctly persist when used on allies.
+
+- Shaman
+
+Updated the visual effect for Lightning Mastery.
+
+- Lightning Overload now deals the correct amount of damage for Lightning Bolt.
+
+- Fixed an issue causing Improved Ghost Wolf to not hold the Night Watchman's Torch in its mouth.
+
+- Warlock
+
+Completing “Summon Felsteed” will correctly grant the player the appropriate riding skill.
+
+Developers’ notes: If a player completed the quest before this hotfix, summoning the Felsteed once will grant them the apprentice riding skill, allowing them to ride other mounts if desired.
+
+- Fixed an issue allowing Incinerate to be available to non-Destruction specializations.
+
+- Warrior
+
+Thunderclap no longer tracks its duration on the target via Cooldown Manager and now only shows its cooldown.
+
+Dungeons
+
+- Experience rewarded for all enemy kills in dungeons increased by 50%.
+
+- Alcaz Prison
+
+Defeating Zarla Ober will now drop loot.
+
+- Blackfathom Deeps
+
+Fixed an issue that could cause players to become unable to release after dying in Blackfathom Deeps.
+
+- Blackrock Depths
+
+Fixed an issue that prevented the throne room doors from opening if the party wiped while fighting Emperor Thaurissan.
+
+- Heart of the Mountain can now be looted more than once.
+
+- The Drowned City
+
+Fixed an issue that was causing creatures inside the Drowned City to do about 30% more damage than intended.
+
+- Deathless Marrow
+
+Lowered the health of the creatures in the Deathless Marrow encounter by 25%.
+
+- Lowered the damage of the Deathless Sorcerer's Fireball by 25%.
+
+- Lowered the damage of the Deathless Watcher's Charge by 50%.
+
+- Reduced the cast frequency of the Deathless Guardian's Shield Slam ability by about 50%.
+
+- The Shaper’s Terrace
+
+The Shaper's Terrace: Vitrix, Snowtalon, and Cinder now correctly drop loot and higher-level skinning materials.
+
+- Cinder should now correctly spawn after players use the Archival Panel.
+
+- Stratholme
+
+Fixed an issue that allowed players to mount inside Stratholme.
+
+Enemies and NPCs
+
+- Silverpine Forest - Fixed an issue where Ivar the Foul was respawning more slowly than intended.
+
+- Teldrassil - Spawn time reduced for Ferocitas the Dream Eater.
+
+- Un’goro Crater - Fixed an issue that was causing Young Diemetradons to spawn at level 58 (rather than 51 to 52).
+
+- Zephras - Malduko Cloudcrush now respawns slightly more slowly.
+
+Items
+
+- Fixed an issue with the Pouch of Violet Dust preventing players from receiving an extra hour of duration of the Camp Benefits aura as intended.
+
+- Fixed a bug that prevented Waylaid Crates and Craftsman's Writs from dropping inside dungeons.
+
+- Berdun's Trusty Rifle no longer has random stats and is not Bind-on-Equip.
+
+- Fixed a bug causing Nifty Stopwatch to share a cooldown with Dash, Blink, Sprint, and other movement abilities.
+
+- Zephrali Greatstaff and Fallen Dragon's Scepter now appear correctly oriented when sheathed on the player's back.
+
+- Gloves of Holy Might now work as intended.
+
+Player versus Player
+
+- Removed an invisible wall that was incorrectly blocking the roof of the Alliance base in Warsong Gulch. Please be careful up there.
+
+Quests
+
+- "The Monster Surfaces" quest item is now available to all players in a party.
+
+- “Croaky's Head” is now available to all players in a party.
+
+- “Elmpaw's Head” is now available to all players in a party.
+
+- Mistreating Astor Hadren during the quest “The Deathstalkers” should now properly anger him, allowing you to fight him.
+
+- Fixed a bug preventing Jom-jom from continuing his escape on “Jom-jom’s Escape”.
+
+- The door available after the quest “Ever After” should now correctly teleport players who interact with the door.
+
+- Fixed a bug keeping Terry Longdrink alive during the quest "Unwelcome Guests".
+
+- Fixed an issue where the quest "Find Bingles" was incorrectly categorized in Ironforge, rather than Loch Modan.
+
+- Updated Skonk's list to be readable by everyone going on "A Quick Grocery Run".
+
+- Henrig Lonebrow’s Journal now respawns more quickly, so that more players can get started on “Lonebrow's Journal”. It has also moved slightly down the road. Look for a similar skeleton to mark the location.
+
+- Addressed an issue that could prevent players from looting Berard's Journal from Berard's Bookshelf for “A Recipe for Death”.
+
+- Resolved an issue preventing completion of “Fetch ‘n’ Fletch”.
+
+- Fixed an issue where restarting the Rogue quest “Mission: Possible not Probable” was much less possible than intended.
+
+- Resolved an issue where Jezap Jinglesprocket could fail to provide players a “Bloodmaster’s Ring”.
+
+- Fixed an issue during the quest "Feathers in Flight" where players below level 60 could not loot the Hyjal Owl Nests.
+
+Races
+
+- Tauren
+
+Cultivation now correctly only goes on cooldown after completing the cast.
+
+World
+
+- Lowered the population of players in various zones where there was significant congestion.
+
+Developers' notes: We've made this an even bigger change on the PvP ruleset, following feedback from players that they felt overcrowded in several places. We will continue to monitor how zones feel and make further adjustments as necessary.
+
+- Resolved an issue where the flight path from Camp Taurajo to Thunder Bluff could unintentionally go through objects.
+
+November 6, 2026
+
+Classes
+
+- Fixed an issue with the Quick and the Dead Legacy Talent where it sometimes did not work as intended.
+
+- Cooldown Manager
+
+The Cooldown Manager will now correctly display the duration of crowd control spells at all times, even when diminishing returns or mechanic reductions (like orc stun reduction) are factors.
+
+- Druid
+
+Bloom will now correctly heal the target.
+
+- Fixed a bug where the tooltip of Bear Form claimed an incorrect health value increase. The functionality was correct, but the wrong value was reported.
+
+- The tooltip for Ravage reported an incorrect value for its damage, and the tooltip has been corrected. There was no change made to damage done.
+
+- Fixed the tooltip for Swiftmend to no longer incorrectly mention consuming the effect.
+
+- Mage
+
+Fixed an issue where Mages were still learning the Research spell and then losing it upon relogging. This spell should not exist, and you should only have the Study spell after completing the relevant quest.
+
+- Fixed an issue with Arcane Blast where its duration was not properly 18 seconds.
+
+- Rogue
+
+Shank will now display Rank 1 and Rank 2 in the tooltips.
+
+- While Boot Knife is talented, Shank will now correctly display the number of Combo Points it grants.
+
+- Warlock
+
+Voidwalker base health increased by about 40 at all levels.
+
+- The Soul Siphon talent no longer incorrectly causes Wrack to increase its own damage.
+
+- Warrior
+
+Fixed the tooltip for Reckless Swings to mention that it activates Gore Drinker.
+
+Dungeons
+
+- Fixed an issue that would prevent Zaetar's Spirit from spawning after defeating Princess Theradras in Maraudon.
+
+- Fixed an issue that could cause some creatures inside Blackmaw Hold and The Drowned City to erroneously disengage.
+
+- The instance portal should now correctly teleport you inside The Drowned City
+
+Enemies and NPCs
+
+- Dun Morogh - Fixed an issue where the troggs in Grol'bolar Quarry would respawn too quickly.
+
+- Durotar - Ridgeshade Lurkers now correctly have loot.
+
+- Riverglades - Krek the Noxious now has correct loot when defeated.
+
+- Swamp of Sorrows - Fixed an issue where Pelluk would sometimes not spawn.
+
+- Teldrassil - Fixed an issue where Lasher Sproutlings, Blooming Lashers, and Wrathvine were immune to nature damage.
+
+Items
+
+- Searing Dagger is now only activated by spells that have a damaging component.
+
+Professions
+
+- Leatherworking
+
+Tanning Rack skill requirement lowered to 125 (was 140). This prevents it from being an obstacle to crafting various Leatherworking patterns that require 125 skill. Tanning Rack skill-ups lowered by 15 skill points to account for this.
+
+Quests
+
+- Resolved an issue with the quest “Vorsha the Lasher” rudely lashing everyone in the zone.
+
+- Brewed a fresh pot of Darnassus’s finest coffee for Kerlonian Evershade so he falls asleep less often during "The Sleeper Has Awakened". Players now also start with the Horn of Awakening item to wake him up when needed.
+
+- The quest "Rough Wolf Pelts" is now automatically cancelled if you unlearn the Skinning skill.
+
+- Resolved an issue with "Rediscovering the Light" where players were sometimes unable to heal NPCs.
+
+- Fixed an issue during the quest "Ammo for Rumbleshot" where players could not see loot if interacting immediately following another player.
+
+- Resolved an issue where some quest item drops in Riverglades were not shared by players in a party.
+
+- "Never Saddle on Quality" spawns and quest item drops should now be more plentiful.
+
+- The Abomimable Head dropped from The Baron in the Ruins of Lordaeron dungeon will now properly offer the quest "Unending Torment" for Horde players at level 15 (was level 16).
+
+- Damp Note drop rate increased. Eww.
+
+Races
+
+- Night Elf
+
+Fixed a bug granting Shadowmelded Druids access to Ravage and Pounce.
+
+- Orc
+
+Fixes an issue where some Warlock pet abilities were benefitting too much from the Orc Command racial ability.
+
+World
+
+- Deployed some improvements to the visibility of other players and their targets across relatively large distances.
+
+- Thunder Bluff - Fixed an issue where the Barbershop was darker than intended. We moooved the lights around.
+
+November 5, 2026
+
+Enemies and NPCs
+
+- Durotar - Fixed an issue where Yarrog Baneshadow was respawning more slowly than intended.
+
+- Zephras - Lotheluum Starbreeze now offers training to Druids as expected.
+
+- Dustwallow Marsh - Fixed an issue where some murlocs in Dustwallow Marsh were respawning too quickly.
+
+- Swamp of Sorrows - Fixed an issue where Pelluk would sometimes not spawn.
+
+Items
+
+- Fixed an issue where trade supply vendors on Zephras Isle didn't sell apprentice tradeskill bags.
+
+- Mild Spices now sell to vendors for 1 copper each (was 2 copper).
+
+Player versus Player
+
+- Fixed an issue where Plainsrunning could be stacked in a battleground's preparation phase.
+
+- Plainsrunning can no longer stack and stacks will be cancelled when carrying a flag in a battleground.
+
+Quests
+
+- Fixed an issue with incorrect text in "The Sisterhood of Elune".
+
+- Deathstalker Erland respawns much more quickly for the quest "Escorting Erland".

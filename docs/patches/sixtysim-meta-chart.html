@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .panel {
+    background: var(--card, rgba(255,255,255,0.03));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: var(--radius, 10px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #9ca3af);
+    margin-bottom: 12px;
+  }
+  .bar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 168px 1fr 94px;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar-label {
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-label strong { font-weight: 700; }
+  .bar-track {
+    height: 18px;
+    background: var(--secondary, rgba(255,255,255,0.06));
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 5px;
+  }
+  .bar-val {
+    font-family: var(--font-mono, monospace);
+    font-size: 11.5px;
+    text-align: right;
+    color: var(--foreground, #e5e7eb);
+  }
+  .pill {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--secondary, rgba(255,255,255,0.08));
+    color: var(--foreground, #e5e7eb);
+  }
+  .pill-war {
+    background: var(--warning-surface, rgba(245,158,11,0.18));
+    color: var(--warning, #f59e0b);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .note {
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--muted-foreground, #9ca3af);
+  }
+  .tag-orc {
+    color: var(--success, #22c55e);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="panel">
+    <div class="panel-title">
+      <span>SixtySim Phase 1 — DPS Rankings (1 Boss · 3 min)</span>
+      <span class="pill pill-war">Warrior destacado · 5,000 sims</span>
+    </div>
+    <div class="panel-sub">Datos en vivo de sixtysim.com (11–12 dic 2026). Arms* aún NO incluye el buff del 15 dic (MS 150% + Spearing Strike +15 Rage).</div>
+    <div class="bar-list" id="dpsChart"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-title">
+        <span>Horda: Razas en Fury DPS</span>
+        <span class="pill">Brecha Orco vs #1: 0.54%</span>
+      </div>
+      <div class="panel-sub">Escala ampliada (1095–1120 DPS) para mostrar cuán mínima es la diferencia real.</div>
+      <div class="bar-list" id="raceFury"></div>
+      <div class="note">En Arms la brecha de <span class="tag-orc">Orco</span> vs #1 es solo <b>0.39%</b> (4 DPS).</div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">
+        <span>Horda: Razas en Prot Warrior (TPS)</span>
+        <span class="pill">Orco = #2 Global (99.14%)</span>
+      </div>
+      <div class="panel-sub">Amenaza por segundo en Phase 1 (2550–2610 TPS).</div>
+      <div class="bar-list" id="raceProt"></div>
+      <div class="note"><span class="tag-orc">Orco</span> supera a Windshaper, Troll y Tauren en Threat, + Hardiness (-20% Stun) en PvP.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dpsData = [
+  { name: "#1 Subtlety Rogue", val: 1236.8, pct: 100.0, war: false },
+  { name: "#2 Combat Swords", val: 1200.8, pct: 97.1, war: false },
+  { name: "#3 Survival Weave", val: 1187.1, pct: 96.0, war: false },
+  { name: "#5 Enhancement", val: 1122.8, pct: 90.8, war: false },
+  { name: "#6 Fury Warrior (DW)", val: 1116.9, pct: 90.3, war: true },
+  { name: "#7 Fury Warrior (2H)", val: 1089.0, pct: 88.0, war: true },
+  { name: "#10 Marksmanship", val: 1077.0, pct: 87.1, war: false },
+  { name: "#14 Arms Warrior*", val: 1052.5, pct: 85.1, war: true },
+  { name: "#21 Elemental (Cleave #1)", val: 993.3, pct: 80.3, war: false },
+];
+
+const dpsEl = document.getElementById("dpsChart");
+dpsData.forEach(d => {
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.innerHTML = `
+    <div class="bar-label">${d.war ? `<strong>${d.name}</strong>` : d.name}</div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${(d.val / 1236.8 * 100).toFixed(1)}%; background:${d.war ? 'var(--warning, #f59e0b)' : 'var(--chart-1, #3b82f6)'}; opacity:${d.war ? '1' : '0.72'}"></div>
+    </div>
+    <div class="bar-val">${d.val.toFixed(1)} <span style="opacity:0.65">(${d.pct}%)</span></div>
+  `;
+  dpsEl.appendChild(row);
+});
+
+const furyRaces = [
+  { name: "#1 Undead", val: 1116.92, orc: false },
+  { name: "#3 Windshaper (Sky)", val: 1112.63, orc: false },
+  { name: "#4 Orc (Tú)", val: 1110.87, orc: true },
+  { name: "#8 Troll", val: 1108.44, orc: false },
+  { name: "#10 Tauren", val: 1101.06, orc: false },
+];
+
+const rfEl = document.getElementById("raceFury");
+furyRaces.forEach(r => {
+  const w = Math.max(8, ((r.val - 1095) / (1120 - 1095)) * 100);
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.style.gridTemplateColumns = "132px 1fr 56px";
+  row.innerHTML = `
+    <div class="bar-label">${r.orc ? `<span class="tag-orc">${r.name}</span>` : r.name}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%; background:${r.orc ? 'var(--success, #22c55e)' : 'var(--chart-2, #8b5cf6)'}; opacity:${r.orc ? '1' : '0.72'}"></div></div>
+    <div class="bar-val">${r.val.toFixed(1)}</div>
+  `;
+  rfEl.appendChild(row);
+});
+
+const protRaces = [
+  { name: "#1 Undead", val: 2603.51, orc: false },
+  { name: "#2 Orc (Tú)", val: 2581.10, orc: true },
+  { name: "#4 Windshaper (Sky)", val: 2570.62, orc: false },
+  { name: "#7 Troll", val: 2566.68, orc: false },
+  { name: "#9 Tauren", val: 2559.10, orc: false },
+];
+
+const rpEl = document.getElementById("raceProt");
+protRaces.forEach(r => {
+  const w = Math.max(8, ((r.val - 2550) / (2610 - 2550)) * 100);
+  const row = document.createElement("div");
+  row.className = "bar-row";
+  row.style.gridTemplateColumns = "132px 1fr 56px";
+  row.innerHTML = `
+    <div class="bar-label">${r.orc ? `<span class="tag-orc">${r.name}</span>` : r.name}</div>
+    <div class="bar-track"><div class="bar-fill" style="width:${w.toFixed(1)}%; background:${r.orc ? 'var(--success, #22c55e)' : 'var(--chart-3, #06b6d4)'}; opacity:${r.orc ? '1' : '0.72'}"></div></div>
+    <div class="bar-val">${r.val.toFixed(1)}</div>
+  `;
+  rpEl.appendChild(row);
+});
+</script>
+</body>
+</html>

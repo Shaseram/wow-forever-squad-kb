@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+  .stack { display: flex; flex-direction: column; gap: 12px; }
+  .section {
+    background: var(--card, rgba(255,255,255,0.03));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .sec-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--secondary, rgba(255,255,255,0.08));
+    color: var(--foreground, #e5e7eb);
+    white-space: nowrap;
+  }
+  .badge-ok { background: rgba(34,197,94,0.16); color: var(--success, #22c55e); }
+  .badge-warn { background: var(--warning-surface, rgba(245,158,11,0.18)); color: var(--warning, #f59e0b); }
+  .badge-info { background: rgba(59,130,246,0.16); color: var(--info, #3b82f6); }
+
+  .cols-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 10px;
+  }
+  .cols-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 10px;
+  }
+  .box {
+    background: var(--secondary, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.08));
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .box-title {
+    font-weight: 700;
+    font-size: 12px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .box-body {
+    font-size: 11.5px;
+    color: var(--muted-foreground, #9ca3af);
+  }
+  .mono {
+    font-family: var(--font-mono, monospace);
+    font-size: 11px;
+    color: var(--foreground, #e5e7eb);
+  }
+  .arrow-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin: -4px 0;
+  }
+  .arrow-pill {
+    padding: 2px 10px;
+    border-radius: 999px;
+    border: 1px dashed var(--border, rgba(255,255,255,0.2));
+    font-family: var(--font-mono, monospace);
+    font-size: 10.5px;
+  }
+  .flow-strip {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (max-width: 600px) {
+    .flow-strip { grid-template-columns: 1fr; }
+    .flow-arrow { text-align: center; transform: rotate(90deg); }
+  }
+  .flow-arrow {
+    font-weight: 700;
+    color: var(--primary, #60a5fa);
+    font-size: 14px;
+  }
+  .list {
+    margin-top: 4px;
+    padding-left: 14px;
+  }
+  .list li { margin-bottom: 2px; }
+</style>
+</head>
+<body>
+<div class="stack">
+
+  <!-- LAYER 1: SOURCES OF TRUTH -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">1. Fuentes de Verdad — WoW Forever (1.60.1 / Interface 16001)</div>
+      <span class="badge badge-info">Jerarquía Anti-Alucinación</span>
+    </div>
+    <div class="cols-3">
+      <div class="box">
+        <div class="box-title">
+          <span>A. DBs Locales del Cliente</span>
+          <span class="badge badge-ok">&lt; 80 ms</span>
+        </div>
+        <div class="box-body">
+          Ya extraídas en Lua dentro de tus addons de <span class="mono">_forever_</span>:
+          <ul class="list">
+            <li><span class="mono">ForeverDungeonJournal</span> (bosses/loot/quests)</li>
+            <li><span class="mono">SkillUpForever</span> (recetas 1.60.1)</li>
+            <li><span class="mono">QuestieDB</span> + <span class="mono">Auctionator</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>B. Blizzard Oficial</span>
+          <span class="badge badge-ok">HTTP 200</span>
+        </div>
+        <div class="box-body">
+          Sin scraping frágil ni 403:
+          <ul class="list">
+            <li><span class="mono">worldofwarcraft.blizzard.com</span> (Hotfixes rolling)</li>
+            <li><span class="mono">us.forums.blizzard.com</span> (Blue Posts JSON API)</li>
+            <li>Script: <span class="mono">sync_hotfixes.py</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">
+          <span>C. Meta y Sims en Vivo</span>
+          <span class="badge badge-warn">35 specs</span>
+        </div>
+        <div class="box-body">
+          Bundles estáticos JSON (sin Playwright):
+          <ul class="list">
+            <li><span class="mono">sixtysim.com</span> (5,000 sims Fase 1)</li>
+            <li>DPS, Tanks, Healers y Razas</li>
+            <li>Script: <span class="mono">sync_sixtysim.py</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <span class="arrow-pill">▼ python scripts/sync_hotfixes.py &amp; sync_sixtysim.py &amp; query_forever_db.py ▼</span>
+  </div>
+
+  <!-- LAYER 2: SQUAD SYNC FLOW -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">2. Cómo se Sincronizan Tú y tus Amigos (ForeverSquadSync v2.1.0)</div>
+      <span class="badge badge-ok">Opt-in · Solo Party/Raid · Cero Guild Spam</span>
+    </div>
+    <div class="flow-strip">
+      <div class="box">
+        <div class="box-title"><span>Tu WoW Forever</span></div>
+        <div class="box-body">
+          Default: <b>100% local offline</b>.<br>
+          Opcional <span class="mono">/squadsync on</span>: envía <b>máx. 1 paquete &le;240B</b> solo en <b>PARTY/RAID</b> (nivel, clase, profs, armas). Nunca oro/banco/bolsas.
+        </div>
+      </div>
+      <div class="flow-arrow">⇄</div>
+      <div class="box">
+        <div class="box-title"><span>Amigos en Party</span></div>
+        <div class="box-body">
+          Cada receptor valida el <span class="mono">sender</span> oficial de Blizzard (sin suplantación), filtra por <span class="mono">/squadsync tag</span> opcional y guarda hasta 25 peers en caché local.
+        </div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="box">
+        <div class="box-title"><span>Disco (/reload)</span></div>
+        <div class="box-body">
+          WoW escribe <span class="mono">SavedVariables/*.lua</span>.<br>
+          <span class="mono">sync_character.py</span> (~60 ms) genera <span class="mono">local/character.md</span> (privado) y <span class="mono">roster/squad.md</span> (escapado).
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-row">
+    <span class="arrow-pill">▼ Cada amigo abre el mismo repo en T3 Code / Claude / Cursor / Codex ▼</span>
+  </div>
+
+  <!-- LAYER 3: REPO & AI AGENT -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-title">3. Base de Conocimiento Compartida + Agente IA</div>
+      <span class="badge badge-info">Git Público · Privacidad en .gitignore</span>
+    </div>
+    <div class="cols-2">
+      <div class="box">
+        <div class="box-title">
+          <span>Compartido en GitHub (Neutral)</span>
+          <span class="badge">Todos los amigos</span>
+        </div>
+        <div class="box-body">
+          <ul class="list">
+            <li><span class="mono">AGENTS.md</span> — Constitución anti-alucinación (prohíbe adivinar Classic 1.12)</li>
+            <li><span class="mono">docs/core/</span> — Reglas Forever, Camping, Saco de Dormir</li>
+            <li><span class="mono">docs/classes/</span> — Guías modulares (Warrior ya lista; cada amigo suma la suya)</li>
+            <li><span class="mono">docs/patches/</span> — Hotfixes, Blue Posts y SixtySim actualizados</li>
+            <li><span class="mono">addon/ForeverSquadSync/</span> + <span class="mono">scripts/setup.py</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="box">
+        <div class="box-title">
+          <span>Solo Local en tu PC (.gitignore)</span>
+          <span class="badge badge-ok">Nunca se sube</span>
+        </div>
+        <div class="box-body">
+          <ul class="list">
+            <li><span class="mono">config.local.json</span> — Ruta WoW, cuenta, PJ y reino</li>
+            <li><span class="mono">local/character.md</span> — Tu gear, talentos, oro, bolsas, banco y quests</li>
+            <li><span class="mono">roster/squad.md</span> — Niveles, profesiones, cobertura de Camping y alerta anti-boost 0 XP</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: ForeverSquadSync
+## Notes: Read-only character & silent squad mesh exporter for WoW Forever (1.60.1).
+## Author: WoW Forever Squad KB
+## Version: 2.0.0
+## SavedVariables: ForeverSquadSyncAccountDB
+## SavedVariablesPerCharacter: ForeverSquadSyncDB
+
+ForeverSquadSync.lua
