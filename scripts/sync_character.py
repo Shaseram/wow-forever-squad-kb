@@ -395,6 +395,188 @@ def aggregate_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(grouped.values(), key=lambda x: (-x["quality"], x["name"]))
 
 
+TRAINER_STATUS_ORDER = {"available": 0, "unavailable": 1, "used": 2}
+
+
+def build_spellbook_md(addon: dict[str, Any]) -> list[str]:
+    """Render the optional spellbook and trainer-visit snapshots (ForeverSquadSync >= 2.2)."""
+    lines: list[str] = []
+
+    spells = [s for s in as_list(addon.get("spellbook")) if isinstance(s, dict) and s.get("name")]
+    if spells:
+        learned = [s for s in spells if s.get("learned", True)]
+        future = [s for s in spells if not s.get("learned", True)]
+        lines += ["", f"### Spellbook ({len(learned)} learned)", ""]
+        tabs: dict[str, list[str]] = {}
+        for s in learned:
+            label = escape_md(s.get("name"))
+            if s.get("rank"):
+                label += f" ({escape_md(s.get('rank'), 24)})"
+            if s.get("passive"):
+                label += " _passive_"
+            tabs.setdefault(str(s.get("tab") or "General"), []).append(label)
+        for tab_name, names in tabs.items():
+            lines.append(f"- **{escape_md(tab_name)}:** {', '.join(names)}")
+        if future:
+            lines.append(f"- **Not yet learned (shown in spellbook):** {', '.join(escape_md(s.get('name')) for s in future)}")
+
+    trainers = addon.get("trainers")
+    trainer_list = list(trainers.values()) if isinstance(trainers, dict) else as_list(trainers)
+    trainer_list = [t for t in trainer_list if isinstance(t, dict)]
+    if trainer_list:
+        lines += ["", "### Trainer Visits", ""]
+        lines.append("> Only services visible under the trainer window's filters at the time of the visit are listed.")
+        for t in sorted(trainer_list, key=lambda x: str(x.get("seenAt", "")), reverse=True):
+            lines += [
+                "",
+                f"#### {escape_md(t.get('npc'))} — seen `{escape_md(t.get('seenAt'), 24)}` at level {t.get('playerLevel', '?')}",
+                "",
+                "| Status | Skill | Rank | Lvl Req | Cost |",
+                "| --- | --- | --- | ---: | ---: |",
+            ]
+            services = [s for s in as_list(t.get("services")) if isinstance(s, dict)]
+            services.sort(key=lambda s: (TRAINER_STATUS_ORDER.get(str(s.get("status")), 3), int(s.get("levelReq") or 0)))
+            for s in services:
+                lines.append(
+                    f"| {escape_md(s.get('status'))} | {escape_md(s.get('name'))} | {escape_md(s.get('rank') or '-')} "
+                    f"| {int(s.get('levelReq') or 0)} | {format_copper(int(s.get('cost') or 0))} |"
+                )
+    return lines
+
+
+def format_duration(seconds: Any) -> str:
+    try:
+        total = int(float(seconds))
+    except (TypeError, ValueError):
+        return "-"
+    days, rem = divmod(max(0, total), 86400)
+    hours, rem = divmod(rem, 3600)
+    minutes = rem // 60
+    if days:
+        return f"{days}d {hours}h {minutes}m"
+    if hours:
+        return f"{hours}h {minutes}m"
+    return f"{minutes}m"
+
+
+def dict_list(val: Any) -> list[dict[str, Any]]:
+    return [x for x in as_list(val) if isinstance(x, dict)]
+
+
+def build_extended_md(addon: dict[str, Any]) -> list[str]:
+    """Render the local-only extended snapshot sections (ForeverSquadSync >= 2.3, schema 3)."""
+    lines: list[str] = []
+
+    progress = addon.get("progress") if isinstance(addon.get("progress"), dict) else {}
+    if progress:
+        lines += ["", "### Progress & Position", ""]
+        lines.append(f"- **Rested XP:** {progress.get('restedXP', 0)} | **Resting:** {'yes' if progress.get('isResting') else 'no'}")
+        if progress.get("mapID") is not None:
+            coords = f" @ {progress.get('x')}, {progress.get('y')}" if progress.get("x") is not None else ""
+            lines.append(f"- **Map:** {escape_md(progress.get('mapName') or '-')} (`{progress.get('mapID')}`){coords}")
+        played = progress.get("played") if isinstance(progress.get("played"), dict) else None
+        if played:
+            lines.append(
+                f"- **Played:** {format_duration(played.get('totalSeconds'))} total, "
+                f"{format_duration(played.get('levelSeconds'))} this level (as of `{escape_md(played.get('seenAt'), 24)}`)"
+            )
+        else:
+            lines.append("- **Played:** unknown (type `/played` once in game to record it)")
+        if progress.get("lifetimeHonorableKills") is not None or progress.get("pvpRank") is not None:
+            lines.append(
+                f"- **PvP:** rank {progress.get('pvpRank', 0)} | highest rank {progress.get('highestPvpRank', 0)} "
+                f"| lifetime honorable kills {progress.get('lifetimeHonorableKills', 0)}"
+            )
+
+    combat = addon.get("combat") if isinstance(addon.get("combat"), dict) else {}
+    ratings = dict_list(addon.get("ratings"))
+    if "spellPower" in combat or ratings:
+        lines += ["", "### Secondary Stats & Ratings", ""]
+        lines.append(
+            f"- **Expertise:** `{combat.get('expertise', 0)}` | **Hit:** `{combat.get('hitModifier', 0)}` "
+            f"| **Melee haste:** `{combat.get('meleeHaste', 0)}` | **Ranged AP:** `{combat.get('rangedAttackPower', 0)}` "
+            f"| **Spell power:** `{combat.get('spellPower', 0)}` | **Healing:** `{combat.get('healingBonus', 0)}`"
+        )
+        if ratings:
+            lines += ["", "| Rating | Value | Bonus |", "| --- | ---: | ---: |"]
+            for r in ratings:
+                lines.append(f"| {escape_md(r.get('name'))} | {r.get('rating', 0)} | {r.get('bonus', 0)} |")
+
+    eq = addon.get("equipment") if isinstance(addon.get("equipment"), dict) else {}
+    worn = [(slot, item) for slot, item in eq.items() if isinstance(item, dict) and item.get("durabilityMax")]
+    if worn:
+        lines += ["", "### Durability", "", "| Slot | Item | Durability |", "| --- | --- | ---: |"]
+        for slot, item in worn:
+            lines.append(
+                f"| {escape_md(slot)} | {escape_md(extract_item_name(item.get('name')))} "
+                f"| {item.get('durability', 0)} / {item.get('durabilityMax')} |"
+            )
+
+    currencies = dict_list(addon.get("currencies"))
+    if currencies:
+        lines += ["", "### Currencies", "", "| Currency | Amount | Max | Group |", "| --- | ---: | ---: | --- |"]
+        for cur in currencies:
+            cap = cur.get("maxQuantity") or "-"
+            lines.append(f"| {escape_md(cur.get('name'))} | {cur.get('quantity', 0)} | {cap} | {escape_md(cur.get('header') or '-')} |")
+
+    reps = dict_list(addon.get("reputations"))
+    if reps:
+        lines += ["", "### Reputations", "", "| Faction | Standing | Progress | Group |", "| --- | --- | ---: | --- |"]
+        for r in reps:
+            lo, hi, val = (int(r.get(k) or 0) for k in ("barMin", "barMax", "barValue"))
+            prog = f"{val - lo} / {hi - lo}" if hi > lo else str(val)
+            war = " _(at war)_" if r.get("atWar") else ""
+            lines.append(f"| {escape_md(r.get('name'))}{war} | {escape_md(r.get('standing'))} | {prog} | {escape_md(r.get('header') or '-')} |")
+
+    auras = dict_list(addon.get("auras"))
+    if auras:
+        lines += ["", "### Active Buffs & Debuffs (at snapshot time)", ""]
+        for a in auras:
+            left = f", {format_duration(a.get('remaining'))} left" if a.get("remaining") else ""
+            stacks = f" x{a.get('stacks')}" if (a.get("stacks") or 0) > 1 else ""
+            lines.append(f"- {escape_md(a.get('kind'))}: **{escape_md(a.get('name'))}**{stacks} (`{a.get('spellID')}`){left}")
+
+    recipes = addon.get("recipes")
+    books = dict_list(list(recipes.values()) if isinstance(recipes, dict) else recipes)
+    if books:
+        lines += ["", "### Known Recipes (from opened profession windows)", ""]
+        lines.append("> Collapsed headers or active filters in the profession window hide recipes from this list.")
+        for book in sorted(books, key=lambda b: str(b.get("profession", ""))):
+            entries = dict_list(book.get("recipes"))
+            lines += [
+                "",
+                f"#### {escape_md(book.get('profession'))} {book.get('rank', 0)}/{book.get('maxRank', 0)} — "
+                f"{len(entries)} recipes"
+                + (f" ({int(book.get('unlearnedCount') or 0)} not yet learned)" if book.get("unlearnedCount") else "")
+                + f", seen `{escape_md(book.get('seenAt'), 24)}`",
+                "",
+                "| Recipe | Difficulty | Craftable now |",
+                "| --- | --- | ---: |",
+            ]
+            for rec in entries:
+                lines.append(f"| {escape_md(rec.get('name'))} | {escape_md(rec.get('difficulty') or '-')} | {rec.get('numAvailable', 0)} |")
+
+    bars = dict_list(addon.get("actionBars"))
+    if bars:
+        lines += ["", "### Action Bars", ""]
+        lines.append(", ".join(f"`{b.get('slot')}` {escape_md(b.get('name') or b.get('type'))}" for b in bars))
+
+    macros = dict_list(addon.get("macros"))
+    if macros:
+        lines += ["", "### Macros", ""]
+        for m in macros:
+            body = escape_md(m.get("body"), 255)
+            lines.append(f"- **{escape_md(m.get('name'))}** ({escape_md(m.get('scope'))}): `{body}`")
+
+    completed = [q for q in as_list(addon.get("completedQuests")) if isinstance(q, (int, float))]
+    if completed:
+        lines += ["", f"### Completed Quests ({len(completed)})", ""]
+        lines.append("> Quest IDs; resolve names with `python scripts/query_forever_db.py <id> --db quests`.")
+        lines.append("")
+        lines.append(", ".join(str(int(q)) for q in completed))
+    return lines
+
+
 def build_character_md(snapshot: dict[str, Any]) -> str:
     now = snapshot["syncedAt"]
     char_name = snapshot["character"]
@@ -414,6 +596,13 @@ def build_character_md(snapshot: dict[str, Any]) -> str:
         c = addon.get("character", {}) if isinstance(addon.get("character"), dict) else {}
         combat = addon.get("combat", {}) if isinstance(addon.get("combat"), dict) else {}
         stats = addon.get("stats", {}) if isinstance(addon.get("stats"), dict) else {}
+        last_error = addon.get("lastError") if isinstance(addon.get("lastError"), dict) else None
+        if last_error:
+            lines += [
+                f"> **Addon snapshot error** (v{escape_md(last_error.get('addonVersion'), 12)}, `{escape_md(last_error.get('at'), 24)}`): "
+                f"{escape_md(last_error.get('message'), 300)} — the data below may be from an older snapshot.",
+                "",
+            ]
         lines += [
             f"## Summary (from {addon_name})",
             "",
@@ -471,6 +660,8 @@ def build_character_md(snapshot: dict[str, Any]) -> str:
                 if isinstance(obj, dict):
                     mark = "x" if obj.get("finished") else " "
                     lines.append(f"  - [{mark}] {escape_md(obj.get('text'), 120)}")
+        lines += build_spellbook_md(addon)
+        lines += build_extended_md(addon)
         lines.append("")
     else:
         lines += [
@@ -502,6 +693,12 @@ def build_character_md(snapshot: dict[str, Any]) -> str:
         lines += ["", "### Bank", "", "| Item | Qty | ID |", "| --- | ---: | ---: |"]
         for it in syn.get("bank", []):
             lines.append(f"| {escape_md(it['name'])} | {it['count']} | {it['itemID']} |")
+
+        mail = syn.get("mail", [])
+        if mail:
+            lines += ["", "### Mailbox (items waiting)", "", "| Item | Qty | ID |", "| --- | ---: | ---: |"]
+            for it in mail:
+                lines.append(f"| {escape_md(it['name'])} | {it['count']} | {it['itemID']} |")
 
         alts = syn.get("all_characters", {})
         if alts:
@@ -636,6 +833,7 @@ def main() -> int:
             "equipped": equipped,
             "bags": aggregate_items(extract_syndicator_items(ch.get("bags"))),
             "bank": aggregate_items(extract_syndicator_items(ch.get("bankTabs"))),
+            "mail": aggregate_items(extract_syndicator_items([as_list(ch.get("mail"))])),
             "all_characters": syn_raw["all_characters"],
         }
 

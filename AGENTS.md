@@ -14,6 +14,7 @@ This repository is a shared, class-agnostic knowledge base and character/squad s
    1. **Local WoW Forever Client Addon DBs** (100% matched to the user's installed client, `< 0.1s`, zero network):
       - `python scripts/query_forever_db.py "<item / quest / dungeon / recipe>"`
       - Reads `ForeverDungeonJournal`, `SkillUpForever`, and `QuestieDB` if installed (degrades gracefully if omitted).
+      - Also reads ForeverDB's client-derived data files (talents, class spells, builds, rotations, gear, loot) from `local/foreverdb/` (`--db foreverdb`). Refresh them with `python scripts/sync_foreverdb_data.py` (downloads data only; the ForeverDB addon is NOT installed). Credit ForeverDB.net when reusing that data (GPL-3.0 attribution term).
    2. **Official Blizzard Hotfixes, Blue Posts & Live Sims** (synced locally into `docs/patches/`):
       - `python scripts/sync_hotfixes.py` -> pulls official Blizzard rolling hotfixes (`docs/patches/hotfixes-latest.md`) AND official Blizzard Forum Blue Posts JSON (`docs/patches/blue-posts-latest.md`).
       - `python scripts/sync_sixtysim.py` -> pulls live Phase 1 simulation rankings & race comparisons for all 35 specs (`docs/patches/sixtysim-meta-latest.md`).

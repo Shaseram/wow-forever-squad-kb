@@ -41,13 +41,14 @@ LudiDeo's chart ranks leveling stats as:
 > Exact talent tree rows/points can shift slightly with WoW Forever patches; always verify tooltips in-game against the priority goals below. Core LudiDeo leveling shell finishes around **5/15/31** or **4/16/31** (or **13/5/33** for Level 60 raiding).
 
 ### Phase 1: Rage Engine First (Levels 10–19)
-1. **Shield Specialization (5/5 — Prot):** +Block chance and **+5 Rage on every Block**. This is mandatory by Level 16 when you train `Shield Block`.
-2. **Improved Bloodrage (2/2 — Prot):** Instant Rage to open every pull cleanly.
-3. **Anticipation (3–5/5 — Prot)** or **Toughness** / **Master of Defense** as available in your tier unlocks: Defense + Avoidance = Rage & durability.
+> Updated 2026-12-16. Two Forever sources differ on timing: Mobalytics ([04-mobalytics-protection-leveling.md](04-mobalytics-protection-leveling.md)) delays Improved Bloodrage to 28–29, while ForeverDB's level-20 builds take Improved Bloodrage 2/2 first ([05-foreverdb-warrior-reference.md](05-foreverdb-warrior-reference.md), section 4). The order below follows Mobalytics; Improved Bloodrage 2/2 is the ForeverDB alternative.
+1. **Shield Specialization (5/5 — Prot), levels 10–14:** +Block chance and **+5 Rage on every Block**. Mandatory by Level 16 when you train `Shield Block`.
+2. **Improved Revenge (3/3 — Prot), levels 15–17.**
+3. **Improved Thunder Clap (2/3 — Prot), levels 18–19.** Then **Master of Defense 2/2** at 20–21.
+- Bloodrage itself is a level-10 trained ability; the talent is Improved Bloodrage (2 ranks), which Mobalytics takes at 28–29.
 
 ### Phase 2: Tank Core & Zero-Stance-Penalty Mobility (Levels 20–40)
 - **Master of Defense (2/2 — Prot):** Generates Rage on **Dodge and Parry** while wielding a shield -> completes the passive Rage loop.
-- **Improved Revenge (3/3 — Prot):** Massive damage/threat upgrade for your cheapest button.
 - **Last Stand (1/1 — Prot):** Emergency +30% max HP panic button for big dungeon pulls.
 - **Defiance (3/3 — Prot):** Extra threat multiplier — essential when your friends pump AoE DPS.
 - **Vanguard (1/1 — Prot):** **Allows Charge in Defensive Stance.** Game-changer for dungeon pacing.

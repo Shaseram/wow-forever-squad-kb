@@ -1,27 +1,96 @@
 # Official Blizzard Blue Posts — WoW: Forever
 
-> **Source:** `https://us.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json` | **Synced:** `2026-12-13 03:35:53`
+> **Source:** `https://us.forums.blizzard.com/en/wow/groups/blizzard-tracker/posts.json` | **Synced:** `2026-12-16 15:19:55`
 
-## WoW Forever Class Tuning Incoming - December 15
-- **Author:** `Kaivax` | **Date:** `2026-12-12T05:56:24.500Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2
+## WoW: Forever Additional Raid Adjustments - December 16
+- **Author:** `Kaivax` | **Date:** `2026-12-16T02:13:28.609Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302/1
 
-### Post #1 (Kaivax, `2026-12-12T05:55:21.882Z`)
-With scheduled weekly maintenance next week, we’re looking improve the healing of three classes who have fallen behind in group content at max level.
+### Post #1 (Kaivax, `2026-12-16T02:13:28.609Z`)
+Greetings,
+
+
+As many players have correctly pointed out, Hyjal Summit and Barrow Deeps have been quite challenging and prohibitively expensive when it comes to consumable usage to progress. We agree, and to put it simply, the launch difficulty of the raids missed the mark in terms of our philosophy around the level of challenge and approachability intended for WoW: Forever.
+
+
+As we’ve said before, we tend to overtune rather than undertune content at launch, because it’s more fair to reduce the difficulty of content than to increase difficulty after content has gone live. Some of this has to do with our decision to avoid public testing of new raids. We still believe that the surprise and excitement of everyone seeing something totally new on launch day is worth some friction in the days that follow, while we dial in the challenge.
+
+
+We plan to share more on our process, our plans for future content, and our thoughts on the current paradigm around consumes. While we aren’t quite ready to share that today, we do plan to discuss this on our next episode of the WoW: Forever Podcast. Please keep an eye out for that episode in January, when we’ll dig into this in more detail there.
+
+
+For now, we want to focus this post on what we are doing in the short term. As you’ve no doubt noticed, we’ve sent a number of hotfixes since last week to the raids, as we’ve watched players continue to progress through them. However, in looking at the data, these adjustments have not been enough to allow groups to feel like they can make consistent progress without an unsustainable investment in consumables.
+
+
+Starting tomorrow, we will roll out additional impactful reductions to the health and damage of almost every encounter in the two new raids. (The recently discovered Umbrinoth will not be adjusted. He’s intended to be an optional challenge.)
+
+
+Our goal is to bring the level of difficulty much more in line with what a World of Warcraft player might expect from an opening raid tier. We want to get the word out about this now for those who are currently progressing these encounters or are planning to raid this over the next 18 hours or so.
+
+
+After tomorrow’s updates, we will continue to evaluate how these changes are landing, and we will look for any remaining pain points that might still need to be addressed. We are also discussing making potential targeted adjustments to the availability of consumables and materials as well. We appreciate everyone who has given us feedback on this.
+
+
+Thank you, 
+ The WoW: Forever Development Team
+
+## The WoW Forever Patch 1.60.2 Public Test Realm
+- **Author:** `Kaivax` | **Date:** `2026-12-16T00:04:43.476Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/2452142/1
+
+### Post #1 (Kaivax, `2026-12-16T00:04:43.476Z`)
+Today, we’ve opened the WoW Forever 1.60.2 PTR for testing of upcoming WoW Forever content.
+
+
+To get started testing the PTR, first install its unique client by going to your Battle.net Launcher app, selecting the WoW Forever playscreen, and changing your game version to 
+ PTR (WoW: Forever) .
+
+
+image 335×207 7.91 KB
+
+
+We’ll have more details about content in this patch coming very soon!
+
+### Post #2 (Kaivax, `2026-12-16T00:04:46.859Z`)
+
+
+### Post #3 (Kaivax, `2026-12-16T00:04:51.894Z`)
+
+
+## WoW: Forever Hotfixes - December 15, 2026
+- **Author:** `Kaivax` | **Date:** `2026-12-15T21:50:23.043Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26
+
+### Post #1 (Kaivax, `2026-11-06T02:34:10.279Z`)
+Hotfixes 
+ 
+December 15, 2026
 
 
 Classes
 
 
  
+- Developers’ notes: We previewed the following class changes on Friday, December 11, as an effort to improve the healing of three classes who have fallen behind in group content, as well as a pass on Warriors in PvP situations where several abilities were underperforming.
+
 - Paladin 
  
- Holy Shock base healing (before spell power) increased by 100%.
+ Holy Shock base healing before spell power increased by 100%.
 
-- Oath of Light bonus to Holy Shock increased by 74%, making the bonus at max level 600 (was 345). Bonus to Flash of Light increased by 100%, making the bonus at max level 350 (was 175). Oath of Light no longer has a Mana cost.
+- Oath of Light bonus to Holy Shock increased by 74%.
+ 
+ Developers’ notes: This makes the bonus at max level 600 (was 345).
 
-- Infusion of Light no longer has charges and now reduces the cast time of Holy Light by 1 second for the full 15 seconds.
+ 
+ 
+- Bonus to Flash of Light increased by 100%.
+ 
+ Developers’ notes: This makes the bonus at max level 350 (was 175).
 
-- Illumination now refunds 70% of the base mana cost of Flash of Light, Holy Light, Light’s Vigil, or Holy Shock (was a 50% mana refund).
+ 
+ 
+- Oath of Light no longer has a Mana cost.
+
+- Infusion of Light no longer has charges and now decreases the cast time of Holy Light by 1 second for the full 15 seconds.
+
+- Illumination: Percentage of base mana cost refunded by this talent increased to 70% (was 50%).
 
 - Light’s Vigil (all ranks) mana cost reduced by 20%.
 
@@ -29,50 +98,41 @@ Classes
  
 - Priest 
  
- Soul Warding mana discount to Power Word: Shield increased to 60% (was 15%).
+ Soul Warding: The Mana discount to Power Word: Shield from this talent has been increased to 60% (was 15%).
 
-- Penance base healing increased by 100%.
+- Penance: Base points of healing from this spell have been increased by 100%.
 
-- Power Infusion now also always applies its effect to the Priest as well as the Priest’s target.
+- Power Infusion: This talent now also always applies its effect to the Priest as well as the Priest s target.
 
-- Power Word: Shield now receives the benefits of Power Infusion.
+- Power Word: Shield: This ability now benefits from Power Infusion.
 
  
  
 - Shaman 
  
- Riptide cooldown reduced to 8 seconds (was 12), and its benefit from spell power increased to 20% per tick (was 10%).
+ Riptide cooldown reduced to 8 seconds (was 12). Benefit from spell power increased to 20% per tick (was 10%).
 
-- Riptide now has an initial tick on application, and its bonus to Chain Heal is increased to 50% (was 25%).
+- Riptide now has an initial tick on application.
+
+- Riptide’s bonus to Chain Heal is increased to 50% (was 25%).
 
 - Purification now also reduces the cast time of Healing Wave and Chain Heal by 0.1/0.2/0.3/0.4/0.5 seconds.
 
-- Tidal Focus mana reduction to healing spells is now 2/4/6/8/10% (was 1/2/3/4/5%).
+- Tidal Focus now reduces the mana cost of healing spells by 2/4/6/8/10% (was 1/2/3/4/5%).
 
-- Mana Tide Totem mana granted increased by 25%.
+- Mana Tide Totem (all ranks) now grants 25% increased Mana.
 
  
- 
- 
-We’ll confirm in the hotfixes update post once the changes are live.
-
-### Post #2 (Kaivax, `2026-12-12T05:56:24.500Z`)
-We’re working on shoring up Warrior performance, especially in PvP situations where several spells are underperforming. With scheduled weekly maintenance next week, we’ll make the following changes.
-
-
-Classes
-
-
  
 - Warrior 
  
  Arms 
  
- Spearing Strike now generates 15 Rage (was a 15 Rage cost).
+ Spearing Strike now generates 15 Rage (was a cost of 15 Rage).
 
-- Spearing Strike now generates 15 Rage (was a 15 Rage cost).
+- Spearing Strike now has a 15 second cooldown (was 20 seconds).
 
-- Spearing Strike now also deals its increased damage against targets that have an active Physical damage Absorb (e.g. Ice Barrier, Mana Shield, Power Word: Shield, or Templar’s Bulwark).
+- Spearing Strike now also deals its increased damage against targets that have an active Physical damage Absorb (e.g. Ice Barrier, Mana Shield, Power Word: Shield, and Templar’s Bulwark).
 
 - Mortal Strike now deals 150% Weapon damage (Was 100%).
 
@@ -80,10 +140,12 @@ Classes
  
 - Fury 
  
- Enrage now provides a 30% chance to deal 2/4/6/8/10% increased Physical damage after being the victim of any damaging attack and a 100% chance to deal 5/10/15/20/25% increased Physical damage after being the victim of a Critical Strike. Lasts 12 seconds.
+ Enrage now gives you a 30% chance to deal 2/4/6/8/10% increased Physical damage after being the victim of any damaging attack and a 100% chance to deal 5/10/15/20/25% increased Physical damage after being the victim of a Critical Strike. Lasts 12 seconds.
+ 
+ Developers’ notes: Enrage from being critically struck is only overwritten by the weaker Enrage if the remaining duration is less than 3 seconds. This is to prevent a situation where a Warrior gets a 25% increase and then immediately overwrites it with a 10% increase.
 
-- Developers’ notes: Enrage from being critically struck is only overwritten by the weaker Enrage if the remaining duration is less than 3 seconds. This is to prevent a situation where a Warrior gets a 25% increase and then immediately overwrites it with a 10% increase.
-
+ 
+ 
  
  
 - Protection 
@@ -95,64 +157,208 @@ Classes
  
  
  
-We’ll confirm in the hotfixes update post once the changes are live.
-
-## WoW Forever Class Tuning Incoming - December 15
-- **Author:** `Kaivax` | **Date:** `2026-12-12T05:55:21.882Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/1
-
-With scheduled weekly maintenance next week, we’re looking improve the healing of three classes who have fallen behind in group content at max level. 
-Classes 
-
-Paladin
-
-Holy Shock base healing (before spell power) increased by 100%.
-Oath of Light bonus to Holy Shock increased by 74%, making the bon&hellip;
-
-## WoW Forever Raid Items Update Incoming
-- **Author:** `Kaivax` | **Date:** `2026-12-12T01:35:54.070Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/1
-
-### Post #1 (Kaivax, `2026-12-12T01:35:54.070Z`)
-As soon as players began finishing the encounters in the new raids, we started to see a great deal of feedback on the desirability and usefulness of the loot that was dropping. This caused us to work to see where we can make improvements to raid drops so that many of them could be a better fit for players who have done a significant amount of pre-raid gearing.
+Dungeons and Raids
 
 
-We expect this work to be complete on Monday, December 14, and when we deploy our hotfixes, a majority of drops from the raids will be affected. For encounters in the first half of each raid, we’re primarily improving usefulness and utility of items that drop, while for encounters in the latter half of each raid, we’re also making some modest increases to item-levels.
-
-
-Example 1: From Ancient of Decay in Hyjal Summit 
- image (1) 286×177 5.63 KB 
  
- image (2) 245×209 65.3 KB
-
-
-Example 2: From Vaelorian in Hyjal Summit
-
-
-image (3) 286×212 5.03 KB 
+- Shaper’s Terrace 
  
- image (4) 247×188 59.5 KB
+ Snowtalon, Cinder, Bolt, and Vitrix in the Shaper’s Terrace dungeon now drop Tarnished Undermine Reals when defeated.
 
-
-Example 3: From Sylvestris Dusksong] in Hyjal Summit
-
-
-image (9) 288×178 4.05 KB 
  
- image (10) 248×189 60.3 KB
+ 
+- The Barrow Deeps 
+ 
+ All non-encounter enemies’ health reduced by 15%.
+
+- Increased the minimum range of the Deathvenom Crawler’s Poison Charge spell to 8 yards.
+
+- Chillhowl 
+ 
+ Stalagmite Upheaval’s single target damage reduced by 10%.
+
+- Stalagmite Upheaval’s AOE target damage reduced by 10%.
+
+ 
+ 
+- Khalith the Dreadspinner 
+ 
+ Ruinous Blight initial damage inflicted reduced by 10%.
+
+- Ruinous Blight periodic damage inflicted reduced by 15%.
+
+- Fixed an issue that caused Coiled Gallows to behave strangely if the player broke out of Paralyzing Venom and then quickly moved very far away from Khalith before Coiled Gallows was cast.
+
+ 
+ 
+- Elder Tangleclaw 
+ 
+ Flame Nova damage reduced by 9%.
+
+- Fixed an issue that could cause Elder Tangleclaw to unintentionally reset during the encounter.
+
+ 
+ 
+- Well of Sorrow 
+ 
+ Power Overwhelming periodic damage reduced by 10%.
+
+ 
+ 
+- Del’lynar Songwood 
+ 
+ Fixed an issue that would prevent Del’lynar from ending his encounter as intended.
+
+ 
+ 
+ 
+ 
+- Hyjal Summit 
+ 
+ All non-encounter enemies health reduced by 15%.
+
+- Fixed an issue that would sometimes cause Jereman to despawn after an end wing boss is defeated.
+
+- Bandalar 
+ 
+ Thorns Aura damage reduced by 15%.
+
+ 
+ 
+- Kathris the Haunted 
+ 
+ Fragmented Soul health reduced by 20%.
+
+ 
+ 
+- Ancient of Decay 
+ 
+ Mycosis periodic damage reduced by 33%.
+
+ 
+ 
+- Gharalis 
+ 
+ Boiling Scream periodic damage reduced by 20%.
+
+ 
+ 
+- Anara Chillwind 
+ 
+ Lunar Mark now affects 4 targets (was 5).
+
+- Lunar Mark damage reduced by 10%.
+
+- Lunar Bombardment damage reduced by 15%.
+
+ 
+ 
+- The Wild King 
+ 
+ Wild Spirits health reduced by 25%.
+
+- Dreamfall periodic damage reduced by 15%.
+
+ 
+ 
+ 
+ 
+ 
+Enemies
 
 
-We’re being very careful with these changes we’re making to items, as we’ve made a long-term commitment to minimizing the increase of player power in WoW: Forever. Our goal here is to honor that commitment while respecting the level of coordination and effort that goes into forming a raid group and taking on new raid encounters.
+ 
+- Silverpine Forest - Enemies in Beren’s Peril now respawn more slowly.
+
+ 
+Items
 
 
-We encourage raiders to hang onto raid drops to see if they might become more desirable after this update is complete.
+ 
+- Fixed a bug that prevented Rock Sentinel Slicer, Matron’s Call, and Spirit of Eskhandar’s 4-piece bonuses from activating.
+
+ 
+Quests
 
 
-Thank you very much for your feedback, and good luck in there!
+ 
+- The Hyjal Summit raid quest “The Wild King Must Die” now has a quest reward for completion. Players who already completed this quest may speak with the Lost and Found vendor Rix Xizzix in Booty Bay to collect the reward.
 
-## WoW: Forever Hotfixes - December 11, 2026
-- **Author:** `Kaivax` | **Date:** `2026-12-12T01:07:21.021Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/24
+ 
+ 
+December 14, 2026
 
-### Post #1 (Kaivax, `2026-11-06T02:34:10.279Z`)
-Hotfixes 
+
+Classes
+
+
+ 
+- Mage 
+ 
+ Winter’s Chill’s chance to apply with Frostbolt is based on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt.
+ 
+ Developers’ notes: This means that a 1-second cast Frostbolt has a 40% chance to apply Winter’s Chill if talented into Improved Frostbolt, and a 1.5-second cast Frostbolt has a 50% chance to apply Winter’s Chill if not talented into Improved Frostbolt. This should cause the average time to 5 stacks of Winter’s Chill to be the same as casting 5 maximum rank Frostbolts, regardless of which rank of Frostbolt is being cast.
+
+ 
+ 
+ 
+ 
+ 
+Dungeons and Raids
+
+
+ 
+- The Barrow Deeps 
+ 
+ Well of Sorrow 
+ 
+ Fixed an issue that prevented spells from being cast while both Power Overwhelming and Clearcasting are active.
+
+ 
+ 
+ 
+ 
+- Hyjal Summit 
+ 
+ Significantly reduced the melee power of the Underdusk Frenzies.
+
+ 
+ 
+ 
+Items
+
+
+ 
+- Most gear rewards from raid encounters in Barrow Deeps, Hyjal Summit, and Onyxia’s Lair have been modestly improved so that they are more worthy of players’ efforts.
+ 
+ Developers’ notes: We were very careful with these changes, as we’ve made a long-term commitment to minimizing the increase of player power in WoW: Forever. Our goal here is to honor that commitment while respecting the level of coordination and effort that goes into forming a raid group and taking on new raid encounters.
+
+ 
+ 
+ 
+NPCs
+
+
+ 
+- Argent Dawn Quartermaster Miranda Breechlock no longer prompts garbled dialog from Horde players requesting a replacement commission.
+
+- Mount Hyjal - Additional guards have been deployed to the flight point at the Summit of Eternity, to reduce brawling.
+
+ 
+Quests
+
+
+ 
+- Stormwind - Players interacting with Lady Katrana Prestor and Highlord Bolvar Fordragon on “The True Masters” will find that they’re available for a longer time while the quest “The Great Masquerade” is active.
+
+ 
+Spells
+
+
+ 
+- Resolved an issue that allowed Power Overwhelming to be brought outside of raid instances.
+
+ 
  
 December 11, 2026
 
@@ -3364,124 +3570,75 @@ World
 
 - Thunder Bluff - Fixed an issue where the Barbershop was darker than intended. We moooved the lights around.
 
-## Adjustments to Consumables are Now Live - December 11
-- **Author:** `Kaivax` | **Date:** `2026-12-11T22:06:43.435Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/adjustments-to-consumables-are-now-live-december-11/2447585/1
+## Is PvP Gear going to be updated as well?
+- **Author:** `Kaivax` | **Date:** `2026-12-15T03:21:30.247Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/is-pvp-gear-going-to-be-updated-as-well/2450860/2
 
-### Post #1 (Kaivax, `2026-12-11T22:06:43.435Z`)
-Over the first 48 hours of raids and the adjustments that we made to encounters yesterday, we’ve been keeping a close eye on raid consumable usage and costs. We want preparing for raid night to feel rewarding, and we want to keep gathering, Alchemy, and endgame dungeons meaningful.
-
-
-Combined with shorter, smoother boss encounters reducing wipe re-buffs and mana strain, we’ve completed a set of changes that should lower the crafting cost of the biggest raid consumables, reduce how often you need to refresh Elixirs mid-raid, and increase the flow of raid materials coming from endgame dungeons.
-
-
-Professions
+### Post #2 (Kaivax, `2026-12-15T03:21:30.247Z`)
+Yes. We’ve been working on updates to PvP items. The summary of that work is:
 
 
  
-- Alchemy 
- 
- All stat-increase Elixirs with a 30 minute duration have had their duration increased to 1 hour. Elixirs that previously lasted 1 hour and all short-duration utility/novelty potions remain unchanged.
+- Adjusting epic PvP armor to be iLvl 68
 
-- Winterfall Firewater and Distilled Firewater now last 30 minutes (was 20 minutes).
+- Adusting epic PvP chests and legs to be iLvl 70
 
-- Flask of the Titans now requires 20 Gromsblood (was 30) and 6 Stonescale Oil (was 10).
+- Adjusting Rank 14 (High Warlord / Grand Marshal) weapons to be iLvl 68
 
-- Flask of Distilled Wisdom now requires 20 Dreamfoil (was 30) and 6 Icecap (was 10).
-
-- Flask of Supreme Power now requires 20 Dreamfoil (was 30) and 6 Mountain Silversage (was 10).
-
-- Flask of Chromatic Resistance now requires 20 Icecap (was 30) and 6 Mountain Silversage (was 10).
-
-- Greater Mageblood Elixir now requires 2 Blindweed (was 3) and 1 Arthas’ Tears (was 2).
-
-- Elixir of the Phalanx now requires 2 Sungrass (was 4).
-
-- Elixir of Ferocity now requires 2 Gromsblood (was 3).
-
-- Elixir of Cunning now requires 1 Gromsblood (was 2).
-
-- Elixir of the Grizzly now requires 2 Gromsblood (was 3).
-
-- Elixir of the Whale now requires 2 Dreamfoil (was 3).
-
-- Elixir of Sages now requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).
-
-- Elixir of the Owl now requires 3 Dreamfoil (was 4) and a Crystal Vial (was Imbued Vial).
-
-- Elixir of Shadow Power now requires 2 Ghost Mushroom (was 3).
-
-- Greater Arcane Elixir now requires 2 Dreamfoil (was 3).
-
-- Elixir of Nature Power now requires 3 Golden Sansam (was 4) and 1 Sungrass (was 2).
-
-- Elixir of Wicked Regeneration now requires 1 Dreamfoil (was 2).
-
-- Elixir of Greater Spirit now requires 2 Arthas’ Tears (was 3).
-
-- Greater Cleric’s Elixir now requires 2 Arthas’ Tears (was 3).
-
-- Elixir of Greater Fortitude now requires 3 Sungrass (was 4).
-
-- Distilled Firewater now requires 1 Gromsblood (was 2).
-
-- Major Mana Potion now requires 2 Dreamfoil (was 3) and 1 Icecap (was 2).
-
-- Superior Mana Potion now requires 1 Sungrass (was 2) and 1 Blindweed (was 2).
-
-- Mighty Rage Potion now requires 2 Gromsblood (was 3).
-
-- Major Mender’s Potion now requires 2 Dreamfoil (was 3) and a Crystal Vial (was Imbued Vial).
-
-- Major Frenzy Potion now requires 2 Plaguebloom (was 3) and a Crystal Vial (was Imbued Vial).
-
-- Major Spellblasting Potion now requires a Crystal Vial (was Imbued Vial).
+- Redistributing the stats on Rank 14 weapons toward Stamina
 
  
- 
- 
-Rewards
+Once we’re done with this set of updates (probably tomorrow), the changes will be confirmed in the next hotfixes update .
 
+## WoW: Forever Hotfixes - December 15, 2026
+- **Author:** `Kaivax` | **Date:** `2026-12-15T01:09:30.465Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/25
 
- 
-- Damaged Undermine Supply Crate 
- 
- Now provides significantly increased yields across the crate’s material pool, with stronger weighting toward high-demand raiding herbs.
-
-- Now has a substantially increased chance to contain a rare bonus material in each crate.
-
-- Now contains Dark Rune and Death Lotus and an increased yield of existing rare drops.
-
-- No longer rewards Raw Winter Squid, Stonescale Eel, Devilsaur Leather, or Huge Emerald.
-
- 
- 
- 
-Our goal with this round of changes is to relieve pressure on the heaviest raid bottlenecks from both sides, cutting raw herb demand on the most costly recipes and extending Elixir uptime, while giving players running dungeons a much stronger way to feed crafting materials back into the economy.
-
-
-We’ll continue keeping a close eye on consumable pricing and profession health in the days ahead.
-
-## WoW: Forever Hotfixes - December 11, 2026
-- **Author:** `Kaivax` | **Date:** `2026-12-11T02:13:30.575Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-11-2026/2403040/23
-
-December 10, 2026 
+December 14, 2026 
 Classes 
 
-Hunter
+Mage
 
-Fixed an issue where Explosive Trap was not hitting consistently on targets.
-Fixed an issue where Explosive Trap was not able to be present on targets by multiple Hunters at the same time.
-Fixed an issue where Explosive Trap was not activating Entrapment.
-Fixed a&hellip;
+Winter’s Chill’s chance to apply with Frostbolt is based on the cast time of the Frostbolt spell compared to the maximum cast time of Frostbolt.
 
-## WoW Forever Raid Adjustments – December 10
-- **Author:** `Kaivax` | **Date:** `2026-12-10T23:20:04.173Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-adjustments-%E2%80%93-december-10/2446356/1
+Developers’ notes: This means that a 1-second cast Frostbolt has a 40% chance to apply Winter’s Chill if talented into &hellip;
 
-It was a blast opening Barrow Deeps, Hyjal Summit, and Onyxia’s Lair yesterday and seeing so many players take their best shot(s) at the new encounters. We followed the proceedings very closely, and we’ve spent the last 24 hours developing some fine tuning for a few of the bosses that need it the mo&hellip;
+## WoW Forever Raid Items Update Incoming
+- **Author:** `Kaivax` | **Date:** `2026-12-14T21:12:01.330Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/389
 
-## The WoW Forever Podcast: Episode 10 - Game Design and Development Philosophy
-- **Author:** `Kaivax` | **Date:** `2026-12-10T19:08:37.833Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/the-wow-forever-podcast-episode-10-game-design-and-development-philosophy/2446059/1
+This change is now live, and all raid drops that we intended to update have now been updated.
 
-<a href="https://www.youtube.com/watch?v=7ZpIqLlEYKw" target="_blank" class="video-thumbnail" rel="noopener">
-    [Design Philosophy | Episode 10 - The WoW: Forever Podcast]
-  </a>
+## WoW Forever Class Tuning Incoming - December 15
+- **Author:** `Kaivax` | **Date:** `2026-12-12T05:56:24.500Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/2
+
+We’re working on shoring up Warrior performance, especially in PvP situations where several spells are underperforming. With scheduled weekly maintenance next week, we’ll make the following changes. 
+Classes 
+
+Warrior
+
+Arms
+
+Spearing Strike now generates 15 Rage (was a 15 Rage cost).
+Spearing Strike&hellip;
+
+## WoW Forever Class Tuning Incoming - December 15
+- **Author:** `Kaivax` | **Date:** `2026-12-12T05:55:21.882Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-class-tuning-incoming-december-15/2447984/1
+
+With scheduled weekly maintenance next week, we’re looking improve the healing of three classes who have fallen behind in group content at max level. 
+Classes 
+
+Paladin
+
+Holy Shock base healing (before spell power) increased by 100%.
+Oath of Light bonus to Holy Shock increased by 74%, making the bon&hellip;
+
+## WoW Forever Raid Items Update Incoming
+- **Author:** `Kaivax` | **Date:** `2026-12-12T01:35:54.070Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/1
+
+As soon as players began finishing the encounters in the new raids, we started to see a great deal of feedback on the desirability and usefulness of the loot that was dropping. This caused us to work to see where we can make improvements to raid drops so that many of them could be a better fit for p&hellip;
+
+## WoW: Forever Hotfixes - December 15, 2026
+- **Author:** `Kaivax` | **Date:** `2026-12-12T01:07:21.021Z` | **URL:** https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/24
+
+December 11, 2026 
+Classes 
+
+Developers’ notes: Several damage absorb spells and Drain Life have been increased in effectiveness for their lower-rank versions, to better reflect current player Health calculations. The intent is to improve leveling gameplay without increasing player power at level 60&hellip;

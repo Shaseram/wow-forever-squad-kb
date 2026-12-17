@@ -10,7 +10,7 @@ We do **not** vendor third-party CurseForge addons into Git so they never go sta
 
 | AddOn | Why It Matters |
 | :--- | :--- |
-| **`ForeverSquadSync`** *(bundled)* | 100% read-only exporter for your live **stats, gear, talents, professions, weapon skills, and active quest log**, plus **silent squad sync** (`PARTY` / `GUILD` / optional `WHISPER`) filtered by a private `squadKey`. |
+| **`ForeverSquadSync`** *(bundled)* | 100% read-only local exporter for your live **stats, gear, talents, professions, weapon skills, quest log, spellbook, trainer and recipe lists, currencies, reputations, buffs, completed quests, ratings, macros and action bars**, plus opt-in **squad sync** that sends a short public summary to `PARTY` / `RAID` only (`/squadsync on`). |
 
 ---
 
@@ -32,6 +32,7 @@ Without these, all scripts still work cleanly — **with** them, your AI agent c
 
 | AddOn | Purpose |
 | :--- | :--- |
+| **`GatherMate2`** | Records Mining/Herbalism/Fishing nodes you discover directly on your world map & minimap |
 | **`TomTom`** | Lets you paste `/way` coordinates (super helpful for the **Cozy Sleeping Bag** quest chain!) |
 | **`GuildMap`** | Shows guildmates live on the world map |
 | **`OpenMap`** | Improved world map viewing |

@@ -1,8 +1,11 @@
--- ForeverSquadSync v2.1.0: Read-only character snapshot & opt-in Party/Raid squad sync
+-- ForeverSquadSync v2.3.0: Read-only character snapshot & opt-in Party/Raid squad sync
 -- for World of Warcraft: Forever (Interface 16001).
 --
 -- Design & Compliance Principles:
---   * Uses ONLY standard Blizzard UI AddOn APIs (C_Item, C_Traits, C_SkillInfo, C_QuestLog, C_ChatInfo).
+--   * Uses ONLY standard Blizzard UI AddOn APIs (C_Item, C_Traits, C_SkillInfo, C_QuestLog, C_ChatInfo, C_SpellBook,
+--     C_CurrencyInfo, C_Reputation, C_UnitAuras, C_Map, trainer/trade skill/craft getters, macro and action bar getters).
+--   * Everything beyond the 10-field peer summary (currencies, reputations, auras, recipes, macros, action bars,
+--     completed quests, ratings, durability, position, played time) is stored LOCALLY ONLY and never broadcast.
 --   * Zero memory access, zero combat automation, zero protected actions, zero visible chat messages.
 --   * Local character export works offline with ZERO network traffic by default (`syncEnabled = false`).
 --   * Squad sync is explicit OPT-IN (`/squadsync on`) and sends AT MOST ONE <=240-byte packet to
@@ -14,6 +17,7 @@
 local addonName = ...
 local frame = CreateFrame("Frame")
 
+local ADDON_VERSION = "2.3.0"
 local ADDON_PREFIX = "FSquadSync2"
 local AUTO_BROADCAST_COOLDOWN = 120 -- seconds between automatic Party/Raid syncs
 local MANUAL_BROADCAST_COOLDOWN = 15 -- seconds between manual /squadsync sends
@@ -53,11 +57,15 @@ local EQUIP_SLOTS = {
     { id = 19, name = "Tabard" },
 }
 
+local function SafeCallReturn(ok, ...)
+    if ok then return ... end
+    return nil
+end
+
+-- pcall wrapper that forwards EVERY return value (GetFactionInfo returns 14).
 local function SafeCall(fn, ...)
     if type(fn) ~= "function" then return nil end
-    local ok, a, b, c, d, e, f, g, h = pcall(fn, ...)
-    if ok then return a, b, c, d, e, f, g, h end
-    return nil
+    return SafeCallReturn(pcall(fn, ...))
 end
 
 local function SafeUtf8Truncate(str, maxBytes)
@@ -138,6 +146,20 @@ local function PrunePeers()
         end)
         for i = MAX_PEERS + 1, #entries do
             ForeverSquadSyncAccountDB.peers[entries[i].key] = nil
+        end
+    end
+end
+
+-- Drops the oldest entries (by seenUnix) of a name-keyed table beyond `max`.
+local function KeepNewest(tbl, max)
+    local keys = {}
+    for k, v in pairs(tbl) do
+        table.insert(keys, { key = k, ts = (type(v) == "table" and v.seenUnix) or 0 })
+    end
+    if #keys > max then
+        table.sort(keys, function(a, b) return a.ts > b.ts end)
+        for i = max + 1, #keys do
+            tbl[keys[i].key] = nil
         end
     end
 end
@@ -407,6 +429,448 @@ local function SnapshotQuests()
     return quests
 end
 
+local MAX_SPELLBOOK_ENTRIES = 400
+local MAX_TRAINER_SERVICES = 300
+local MAX_TRAINERS = 12
+
+-- Local-only spellbook snapshot (never broadcast). Prefers C_SpellBook, falls back to the
+-- legacy spell-tab API. Unlearned "future" spells the client shows are kept with learned = false.
+local function SnapshotSpellbook()
+    local spells = {}
+    local SB = C_SpellBook
+    if SB and type(SB.GetNumSpellBookSkillLines) == "function" and type(SB.GetSpellBookSkillLineInfo) == "function"
+        and type(SB.GetSpellBookItemInfo) == "function" then
+        local bank = (Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player) or 0
+        local futureType = Enum and Enum.SpellBookItemType and Enum.SpellBookItemType.FutureSpell
+        local numLines = SafeCall(SB.GetNumSpellBookSkillLines) or 0
+        for line = 1, numLines do
+            local li = SafeCall(SB.GetSpellBookSkillLineInfo, line)
+            if type(li) == "table" and not li.shouldHide then
+                local offset = li.itemIndexOffset or 0
+                for i = offset + 1, offset + (li.numSpellBookItems or 0) do
+                    if #spells >= MAX_SPELLBOOK_ENTRIES then break end
+                    local info = SafeCall(SB.GetSpellBookItemInfo, i, bank)
+                    if type(info) == "table" and info.name then
+                        table.insert(spells, {
+                            tab = li.name or "General",
+                            name = info.name,
+                            rank = info.subName or "",
+                            spellID = info.spellID or info.actionID,
+                            passive = info.isPassive and true or false,
+                            learned = not (futureType and info.itemType == futureType),
+                        })
+                    end
+                end
+            end
+        end
+        return spells
+    end
+
+    if type(GetNumSpellTabs) == "function" and type(GetSpellTabInfo) == "function" and type(GetSpellBookItemName) == "function" then
+        local bookType = BOOKTYPE_SPELL or "spell"
+        for tab = 1, (SafeCall(GetNumSpellTabs) or 0) do
+            local tabName, _, offset, numSpells = SafeCall(GetSpellTabInfo, tab)
+            for i = (offset or 0) + 1, (offset or 0) + (numSpells or 0) do
+                if #spells >= MAX_SPELLBOOK_ENTRIES then break end
+                local sName, sRank = SafeCall(GetSpellBookItemName, i, bookType)
+                if sName then
+                    local itemType, spellID = SafeCall(GetSpellBookItemInfo, i, bookType)
+                    table.insert(spells, {
+                        tab = tabName or "General",
+                        name = sName,
+                        rank = sRank or "",
+                        spellID = spellID,
+                        passive = SafeCall(IsPassiveSpell, i, bookType) and true or false,
+                        learned = itemType ~= "FUTURESPELL",
+                    })
+                end
+            end
+        end
+    end
+    return spells
+end
+
+-- Records what the open trainer window lists (class, weapon or profession trainer). Local only.
+-- Only services visible under the window's current filters are returned by the client.
+local function SnapshotTrainer()
+    if type(GetNumTrainerServices) ~= "function" or type(GetTrainerServiceInfo) ~= "function" then return end
+    if type(ForeverSquadSyncDB) ~= "table" then ForeverSquadSyncDB = {} end
+    if type(ForeverSquadSyncDB.trainers) ~= "table" then ForeverSquadSyncDB.trainers = {} end
+
+    local npc = SanitizeField(UnitName("npc") or "Trainer", 40)
+    if npc == "" then npc = "Trainer" end
+    local services = {}
+    local n = SafeCall(GetNumTrainerServices) or 0
+    for i = 1, math.min(n, MAX_TRAINER_SERVICES) do
+        local sName, sRank, category = SafeCall(GetTrainerServiceInfo, i)
+        if sName and category ~= "header" then
+            table.insert(services, {
+                name = sName,
+                rank = sRank or "",
+                status = category or "",
+                levelReq = SafeCall(GetTrainerServiceLevelReq, i) or 0,
+                cost = SafeCall(GetTrainerServiceCost, i) or 0,
+            })
+        end
+    end
+
+    ForeverSquadSyncDB.trainers[npc] = {
+        npc = npc,
+        seenAt = date("%Y-%m-%d %H:%M:%S"),
+        seenUnix = time(),
+        playerLevel = UnitLevel("player") or 0,
+        services = services,
+    }
+    KeepNewest(ForeverSquadSyncDB.trainers, MAX_TRAINERS)
+end
+
+-- ---------------------------------------------------------------------------
+-- Local-only extended snapshot (schema 3). None of this is ever broadcast.
+-- Each section is optional: a missing API or a runtime error yields an empty value
+-- instead of aborting the whole export (see Guarded).
+-- ---------------------------------------------------------------------------
+local MAX_CURRENCY_ROWS = 200
+local MAX_FACTION_ROWS = 300
+local MAX_AURAS = 40
+local MAX_COMPLETED_QUESTS = 6000
+local MAX_MACROS = 54
+local MAX_ACTION_SLOTS = 120
+local MAX_RECIPES = 400
+local MAX_RECIPE_BOOKS = 8
+
+local RATING_NAMES = {
+    "CR_WEAPON_SKILL", "CR_DEFENSE_SKILL", "CR_DODGE", "CR_PARRY", "CR_BLOCK",
+    "CR_HIT_MELEE", "CR_HIT_RANGED", "CR_HIT_SPELL",
+    "CR_CRIT_MELEE", "CR_CRIT_RANGED", "CR_CRIT_SPELL",
+    "CR_HASTE_MELEE", "CR_HASTE_RANGED", "CR_HASTE_SPELL",
+    "CR_EXPERTISE", "CR_ARMOR_PENETRATION",
+}
+
+local function Guarded(fn, fallback)
+    local ok, res = pcall(fn)
+    if ok and res ~= nil then return res end
+    return fallback
+end
+
+local function SnapshotCurrencies()
+    local list = {}
+    local CI = C_CurrencyInfo
+    local modern = CI and type(CI.GetCurrencyListSize) == "function" and type(CI.GetCurrencyListInfo) == "function"
+    local getSize = modern and CI.GetCurrencyListSize or GetCurrencyListSize
+    local expand = modern and CI.ExpandCurrencyList or ExpandCurrencyList
+    if type(getSize) ~= "function" then return list end
+    if not modern and type(GetCurrencyListInfo) ~= "function" then return list end
+
+    local toCollapse, header, i = {}, "", 0
+    while i < (SafeCall(getSize) or 0) and i < MAX_CURRENCY_ROWS do
+        i = i + 1
+        local name, isHeader, isExpanded, quantity, maxQuantity, discovered
+        if modern then
+            local info = SafeCall(CI.GetCurrencyListInfo, i)
+            if type(info) == "table" then
+                name, isHeader, isExpanded = info.name, info.isHeader, info.isHeaderExpanded
+                quantity, maxQuantity, discovered = info.quantity, info.maxQuantity, info.discovered
+            end
+        else
+            local count, _unused, _watched
+            name, isHeader, isExpanded, _unused, _watched, count = SafeCall(GetCurrencyListInfo, i)
+            quantity = count
+        end
+        if name then
+            if isHeader then
+                header = name
+                if not isExpanded and type(expand) == "function" then
+                    table.insert(toCollapse, i)
+                    SafeCall(expand, i, modern and true or 1)
+                end
+            else
+                local currencyID
+                local link = CI and SafeCall(CI.GetCurrencyListLink, i)
+                if type(link) == "string" then currencyID = tonumber(link:match("currency:(%d+)")) end
+                table.insert(list, {
+                    header = header,
+                    name = name,
+                    currencyID = currencyID,
+                    quantity = quantity or 0,
+                    maxQuantity = maxQuantity or 0,
+                    discovered = discovered ~= false,
+                })
+            end
+        end
+    end
+    -- Restore the player's collapsed headers (reverse order keeps earlier indices valid).
+    -- The modern API takes a boolean, the legacy one 1/0 (note: 0 is truthy in Lua, so never `x and false or 0`).
+    local collapseArg = 0
+    if modern then collapseArg = false end
+    for j = #toCollapse, 1, -1 do SafeCall(expand, toCollapse[j], collapseArg) end
+    return list
+end
+
+local function SnapshotReputations()
+    local reps = {}
+    local R = C_Reputation
+    local modern = R and type(R.GetNumFactions) == "function" and type(R.GetFactionDataByIndex) == "function"
+    local getNum = modern and R.GetNumFactions or GetNumFactions
+    local expand = modern and R.ExpandFactionHeader or ExpandFactionHeader
+    local collapse = modern and R.CollapseFactionHeader or CollapseFactionHeader
+    if type(getNum) ~= "function" then return reps end
+    if not modern and type(GetFactionInfo) ~= "function" then return reps end
+
+    local toCollapse, header, i = {}, "", 0
+    while i < (SafeCall(getNum) or 0) and i < MAX_FACTION_ROWS do
+        i = i + 1
+        local name, standingID, barMin, barMax, barValue, atWar, isHeader, isCollapsed, hasRep, factionID
+        if modern then
+            local d = SafeCall(R.GetFactionDataByIndex, i)
+            if type(d) == "table" then
+                name, standingID, factionID = d.name, d.reaction, d.factionID
+                barMin, barMax, barValue = d.currentReactionThreshold, d.nextReactionThreshold, d.currentStanding
+                atWar, isHeader, isCollapsed, hasRep = d.atWarWith, d.isHeader, d.isCollapsed, d.isHeaderWithRep
+            end
+        else
+            local _description, _canToggle, _isWatched, _isChild
+            name, _description, standingID, barMin, barMax, barValue, atWar, _canToggle, isHeader, isCollapsed, hasRep,
+                _isWatched, _isChild, factionID = SafeCall(GetFactionInfo, i)
+        end
+        if name then
+            if isHeader and isCollapsed and type(expand) == "function" then
+                table.insert(toCollapse, i)
+                SafeCall(expand, i)
+            end
+            if isHeader then header = name end
+            if not isHeader or hasRep then
+                table.insert(reps, {
+                    header = header,
+                    name = name,
+                    factionID = factionID,
+                    standingID = standingID or 0,
+                    standing = (standingID and _G["FACTION_STANDING_LABEL" .. standingID]) or tostring(standingID or ""),
+                    barMin = barMin or 0,
+                    barMax = barMax or 0,
+                    barValue = barValue or 0,
+                    atWar = atWar and true or false,
+                })
+            end
+        end
+    end
+    for j = #toCollapse, 1, -1 do SafeCall(collapse, toCollapse[j]) end
+    return reps
+end
+
+local function SnapshotAuras()
+    local auras = {}
+    local now = (type(GetTime) == "function" and GetTime()) or 0
+    for _, filter in ipairs({ "HELPFUL", "HARMFUL" }) do
+        for i = 1, MAX_AURAS do
+            local name, count, duration, expirationTime, spellID
+            if C_UnitAuras and type(C_UnitAuras.GetAuraDataByIndex) == "function" then
+                local a = SafeCall(C_UnitAuras.GetAuraDataByIndex, "player", i, filter)
+                if type(a) ~= "table" then break end
+                name, count, duration, expirationTime, spellID = a.name, a.applications, a.duration, a.expirationTime, a.spellId
+            elseif type(UnitAura) == "function" then
+                local _icon, _dispel, _source, _steal, _consolidate
+                name, _icon, count, _dispel, duration, expirationTime, _source, _steal, _consolidate, spellID =
+                    SafeCall(UnitAura, "player", i, filter)
+                if not name then break end
+            else
+                break
+            end
+            if name then
+                table.insert(auras, {
+                    kind = (filter == "HELPFUL") and "buff" or "debuff",
+                    name = name,
+                    spellID = spellID,
+                    stacks = count or 0,
+                    duration = duration or 0,
+                    remaining = (expirationTime and expirationTime > 0) and math.max(0, expirationTime - now) or 0,
+                })
+            end
+        end
+    end
+    return auras
+end
+
+local function SnapshotProgress(previous)
+    local p = {
+        restedXP = SafeCall(GetXPExhaustion) or 0,
+        isResting = SafeCall(IsResting) and true or false,
+    }
+    if C_Map and type(C_Map.GetBestMapForUnit) == "function" then
+        local mapID = SafeCall(C_Map.GetBestMapForUnit, "player")
+        if mapID then
+            p.mapID = mapID
+            local info = SafeCall(C_Map.GetMapInfo, mapID)
+            if type(info) == "table" then p.mapName = info.name end
+            local pos = SafeCall(C_Map.GetPlayerMapPosition, mapID, "player")
+            if pos and type(pos.GetXY) == "function" then
+                local x, y = SafeCall(pos.GetXY, pos)
+                if x and y then
+                    p.x = math.floor(x * 1000 + 0.5) / 10
+                    p.y = math.floor(y * 1000 + 0.5) / 10
+                end
+            end
+        end
+    end
+    local hk, _, highestRank = SafeCall(GetPVPLifetimeStats)
+    if hk then
+        p.lifetimeHonorableKills = hk
+        p.highestPvpRank = highestRank or 0
+    end
+    local rank = SafeCall(UnitPVPRank, "player")
+    if rank then p.pvpRank = rank end
+    -- /played totals arrive only through TIME_PLAYED_MSG; keep the last ones seen.
+    if type(previous) == "table" and type(previous.played) == "table" then p.played = previous.played end
+    return p
+end
+
+local function SnapshotCompletedQuests()
+    local ids = {}
+    if C_QuestLog and type(C_QuestLog.GetAllCompletedQuestIDs) == "function" then
+        local list = SafeCall(C_QuestLog.GetAllCompletedQuestIDs)
+        if type(list) == "table" then
+            for _, id in ipairs(list) do ids[#ids + 1] = id end
+        end
+    end
+    if #ids == 0 and type(GetQuestsCompleted) == "function" then
+        local t = {}
+        local r = SafeCall(GetQuestsCompleted, t)
+        if type(r) == "table" then t = r end
+        for id, done in pairs(t) do
+            if done and type(id) == "number" then ids[#ids + 1] = id end
+        end
+    end
+    table.sort(ids)
+    while #ids > MAX_COMPLETED_QUESTS do table.remove(ids) end
+    return ids
+end
+
+local function SnapshotRatings()
+    local ratings = {}
+    if type(GetCombatRating) ~= "function" then return ratings end
+    for _, key in ipairs(RATING_NAMES) do
+        local index = _G[key]
+        if type(index) == "number" then
+            table.insert(ratings, {
+                name = key:gsub("^CR_", ""),
+                rating = SafeCall(GetCombatRating, index) or 0,
+                bonus = SafeCall(GetCombatRatingBonus, index) or 0,
+            })
+        end
+    end
+    return ratings
+end
+
+local function SnapshotMacros()
+    local macros = {}
+    if type(GetNumMacros) ~= "function" or type(GetMacroInfo) ~= "function" then return macros end
+    local numAccount, numChar = SafeCall(GetNumMacros)
+    local charOffset = (type(MAX_ACCOUNT_MACROS) == "number" and MAX_ACCOUNT_MACROS) or 120
+    local function add(index, scope)
+        local name, _, body = SafeCall(GetMacroInfo, index)
+        if name then
+            table.insert(macros, { scope = scope, name = name, body = SafeUtf8Truncate(body or "", 255) })
+        end
+    end
+    for i = 1, math.min(numAccount or 0, MAX_MACROS) do add(i, "account") end
+    for i = 1, math.min(numChar or 0, MAX_MACROS) do add(charOffset + i, "character") end
+    return macros
+end
+
+local function SnapshotActionBars()
+    local slots = {}
+    if type(GetActionInfo) ~= "function" then return slots end
+    for slot = 1, MAX_ACTION_SLOTS do
+        local kind, id = SafeCall(GetActionInfo, slot)
+        if kind then
+            local name
+            if kind == "spell" then
+                name = GetSpellNameCompat(id)
+            elseif kind == "item" then
+                name = (GetItemInfoCompat(id))
+            elseif kind == "macro" then
+                name = (SafeCall(GetMacroInfo, id))
+            end
+            table.insert(slots, { slot = slot, type = kind, id = id, name = name or "" })
+        end
+    end
+    return slots
+end
+
+-- Records what an open profession window lists. Like trainers, collapsed headers and active
+-- filters hide recipes, so the book reflects the window as it was shown.
+local function StoreRecipeBook(prof, rank, maxRank, recipes)
+    if type(prof) ~= "string" or prof == "" or prof == "UNKNOWN" then return end
+    if type(ForeverSquadSyncDB) ~= "table" then ForeverSquadSyncDB = {} end
+    if type(ForeverSquadSyncDB.recipes) ~= "table" then ForeverSquadSyncDB.recipes = {} end
+    ForeverSquadSyncDB.recipes[prof] = {
+        profession = prof,
+        rank = rank or 0,
+        maxRank = maxRank or 0,
+        seenAt = date("%Y-%m-%d %H:%M:%S"),
+        seenUnix = time(),
+        recipes = recipes,
+    }
+    KeepNewest(ForeverSquadSyncDB.recipes, MAX_RECIPE_BOOKS)
+end
+
+local RECIPE_DIFFICULTY = { [0] = "optimal", [1] = "medium", [2] = "easy", [3] = "trivial" }
+
+-- Reads the open profession window. Forever's client uses the modern C_TradeSkillUI API (as SkillUpForever
+-- does); the legacy GetTradeSkillInfo path is a fallback for older clients.
+local function SnapshotTradeSkill()
+    local TS = C_TradeSkillUI
+    if TS and type(TS.GetBaseProfessionInfo) == "function" and type(TS.GetAllRecipeIDs) == "function"
+        and type(TS.GetRecipeInfo) == "function" then
+        local base = SafeCall(TS.GetBaseProfessionInfo)
+        if type(base) ~= "table" then return end
+        local recipes, unlearned = {}, 0
+        for _, recipeID in ipairs(SafeCall(TS.GetAllRecipeIDs) or {}) do
+            local info = SafeCall(TS.GetRecipeInfo, recipeID)
+            if type(info) == "table" and info.name then
+                if info.learned then
+                    if #recipes < MAX_RECIPES then
+                        table.insert(recipes, {
+                            recipeID = recipeID,
+                            name = info.name,
+                            difficulty = RECIPE_DIFFICULTY[info.relativeDifficulty] or tostring(info.relativeDifficulty or ""),
+                            numAvailable = info.numAvailable or 0,
+                            greyAt = info.maxTrivialLevel,
+                        })
+                    end
+                else
+                    unlearned = unlearned + 1
+                end
+            end
+        end
+        StoreRecipeBook(base.professionName, base.skillLevel, base.maxSkillLevel, recipes)
+        if ForeverSquadSyncDB.recipes and ForeverSquadSyncDB.recipes[base.professionName] then
+            ForeverSquadSyncDB.recipes[base.professionName].unlearnedCount = unlearned
+        end
+        return
+    end
+    if type(GetNumTradeSkills) ~= "function" or type(GetTradeSkillInfo) ~= "function" then return end
+    local prof, rank, maxRank = SafeCall(GetTradeSkillLine)
+    local recipes = {}
+    for i = 1, math.min(SafeCall(GetNumTradeSkills) or 0, MAX_RECIPES) do
+        local name, kind, numAvailable = SafeCall(GetTradeSkillInfo, i)
+        if name and kind ~= "header" and kind ~= "subheader" then
+            table.insert(recipes, { name = name, difficulty = kind or "", numAvailable = numAvailable or 0 })
+        end
+    end
+    StoreRecipeBook(prof, rank, maxRank, recipes)
+end
+
+local function RecordPlayedTime(total, thisLevel)
+    if type(total) ~= "number" then return end
+    if type(ForeverSquadSyncDB) ~= "table" then ForeverSquadSyncDB = {} end
+    if type(ForeverSquadSyncDB.progress) ~= "table" then ForeverSquadSyncDB.progress = {} end
+    ForeverSquadSyncDB.progress.played = {
+        totalSeconds = total,
+        levelSeconds = thisLevel or 0,
+        seenAt = date("%Y-%m-%d %H:%M:%S"),
+    }
+end
+
 local function BuildSpecSummary(talents)
     if type(talents) ~= "table" or type(talents.tabs) ~= "table" or #talents.tabs == 0 then
         return "Unspent"
@@ -540,7 +1004,18 @@ local function SnapshotCharacter()
         critChance = SafeCall(GetCritChance) or 0,
         hitModifier = SafeCall(GetHitModifier) or 0,
         expertise = SafeCall(GetExpertise) or 0,
+        meleeHaste = SafeCall(GetMeleeHaste) or SafeCall(GetHaste) or 0,
+        rangedAttackPower = (SafeCall(UnitRangedAttackPower, "player")) or 0,
+        rangedCritChance = SafeCall(GetRangedCritChance) or 0,
+        spellCritChance = SafeCall(GetSpellCritChance, 2) or 0,
+        healingBonus = SafeCall(GetSpellBonusHealing) or 0,
+        manaRegen = SafeCall(GetManaRegen) or 0,
     }
+    local spellPower = 0
+    for school = 2, 7 do
+        spellPower = math.max(spellPower, SafeCall(GetSpellBonusDamage, school) or 0)
+    end
+    combat.spellPower = spellPower
 
     local equipment = {}
     for _, slot in ipairs(EQUIP_SLOTS) do
@@ -548,6 +1023,8 @@ local function SnapshotCharacter()
         if link then
             local itemID = GetInventoryItemID("player", slot.id)
             local itemName, _, quality, itemLevel, reqLevel, itemType, itemSubType = GetItemInfoCompat(link)
+            local durability, durabilityMax = SafeCall(GetInventoryItemDurability, slot.id)
+            local itemStats = (C_Item and SafeCall(C_Item.GetItemStats, link)) or SafeCall(GetItemStats, link)
             equipment[slot.name] = {
                 slotId = slot.id,
                 itemID = itemID,
@@ -558,6 +1035,9 @@ local function SnapshotCharacter()
                 reqLevel = reqLevel,
                 itemType = itemType,
                 itemSubType = itemSubType,
+                durability = durability,
+                durabilityMax = durabilityMax,
+                itemStats = type(itemStats) == "table" and itemStats or nil,
             }
         end
     end
@@ -565,10 +1045,19 @@ local function SnapshotCharacter()
     local talents = SnapshotTalents()
     local skills, professions = SnapshotSkills()
     local quests = SnapshotQuests()
+    local spellbook = SnapshotSpellbook()
+    -- Trainer visits are recorded separately (TRAINER_SHOW); carry them across full re-snapshots.
+    local trainers = (type(ForeverSquadSyncDB) == "table" and type(ForeverSquadSyncDB.trainers) == "table")
+        and ForeverSquadSyncDB.trainers or {}
+    -- Recipe books (profession windows) and /played totals are also recorded by their own events.
+    local recipes = (type(ForeverSquadSyncDB) == "table" and type(ForeverSquadSyncDB.recipes) == "table")
+        and ForeverSquadSyncDB.recipes or {}
+    local previousProgress = type(ForeverSquadSyncDB) == "table" and ForeverSquadSyncDB.progress or nil
     local nowUnix = time()
 
     ForeverSquadSyncDB = {
-        schemaVersion = 2,
+        schemaVersion = 3,
+        addonVersion = ADDON_VERSION,
         exportedAt = date("%Y-%m-%d %H:%M:%S"),
         exportedUnix = nowUnix,
         character = {
@@ -593,6 +1082,17 @@ local function SnapshotCharacter()
         talents = talents,
         skills = skills,
         quests = quests,
+        spellbook = spellbook,
+        trainers = trainers,
+        recipes = recipes,
+        currencies = Guarded(SnapshotCurrencies, {}),
+        reputations = Guarded(SnapshotReputations, {}),
+        auras = Guarded(SnapshotAuras, {}),
+        progress = Guarded(function() return SnapshotProgress(previousProgress) end, {}),
+        completedQuests = Guarded(SnapshotCompletedQuests, {}),
+        ratings = Guarded(SnapshotRatings, {}),
+        macros = Guarded(SnapshotMacros, {}),
+        actionBars = Guarded(SnapshotActionBars, {}),
     }
 
     local normName, normRealm = NormalizeNameRealm(name, realm)
@@ -614,6 +1114,25 @@ local function SnapshotCharacter()
     }
     PrunePeers()
     return true
+end
+
+-- Runs a snapshot and, if it fails, records the error locally (WoW hides Lua errors by default),
+-- so a broken snapshot is visible in /squadsync and in the exported file instead of failing silently.
+local lastSnapshotError = nil
+local function RunSnapshot()
+    local ok, res = pcall(SnapshotCharacter)
+    if ok then
+        lastSnapshotError = nil
+        return res
+    end
+    lastSnapshotError = SafeUtf8Truncate(tostring(res), 300)
+    if type(ForeverSquadSyncDB) ~= "table" then ForeverSquadSyncDB = {} end
+    ForeverSquadSyncDB.lastError = {
+        at = date("%Y-%m-%d %H:%M:%S"),
+        addonVersion = ADDON_VERSION,
+        message = lastSnapshotError,
+    }
+    return false
 end
 
 local function BroadcastPartyOnly(isManual)
@@ -710,7 +1229,7 @@ local function ScheduleSnapshot(alsoBroadcast)
         pendingSnapshotTimer = false
         local wantBroadcast = pendingBroadcast
         pendingBroadcast = false
-        if SnapshotCharacter() and wantBroadcast then
+        if RunSnapshot() and wantBroadcast then
             BroadcastPartyOnly(false)
         end
     end
@@ -726,28 +1245,46 @@ if C_ChatInfo and type(C_ChatInfo.RegisterAddonMessagePrefix) == "function" then
     prefixRegistered = ok and (res ~= false)
 end
 
-frame:RegisterEvent("PLAYER_ENTERING_WORLD")
-frame:RegisterEvent("PLAYER_LEVEL_UP")
-frame:RegisterEvent("CHARACTER_POINTS_CHANGED")
-frame:RegisterEvent("TRAIT_CONFIG_UPDATED")
-frame:RegisterEvent("SKILL_LINES_CHANGED")
-frame:RegisterEvent("PLAYER_EQUIPMENT_CHANGED")
-frame:RegisterEvent("QUEST_LOG_UPDATE")
-frame:RegisterEvent("GROUP_ROSTER_UPDATE")
-frame:RegisterEvent("CHAT_MSG_ADDON")
+-- Registering an event the client does not know raises an error on modern clients, which would abort
+-- loading the whole file (and with it /squadsync). Register each event on its own, under pcall.
+for _, event in ipairs({
+    "PLAYER_ENTERING_WORLD", "PLAYER_LEVEL_UP", "CHARACTER_POINTS_CHANGED", "TRAIT_CONFIG_UPDATED",
+    "SKILL_LINES_CHANGED", "PLAYER_EQUIPMENT_CHANGED", "QUEST_LOG_UPDATE", "GROUP_ROSTER_UPDATE",
+    "CHAT_MSG_ADDON", "SPELLS_CHANGED", "TRAINER_SHOW", "TRAINER_UPDATE",
+    "TRADE_SKILL_SHOW", "TRADE_SKILL_LIST_UPDATE", "TIME_PLAYED_MSG", "PLAYER_LOGOUT",
+}) do
+    pcall(frame.RegisterEvent, frame, event)
+end
 
 frame:SetScript("OnEvent", function(_, event, ...)
     if event == "CHAT_MSG_ADDON" then
         OnAddonMessage(...)
         return
     end
+    if event == "TRAINER_SHOW" or event == "TRAINER_UPDATE" then
+        SnapshotTrainer()
+        return
+    end
+    if event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_LIST_UPDATE" then
+        pcall(SnapshotTradeSkill)
+        return
+    end
+    if event == "TIME_PLAYED_MSG" then
+        RecordPlayedTime(...)
+        return
+    end
+    if event == "PLAYER_LOGOUT" then
+        -- Fires on logout and /reload, right before SavedVariables are written: capture the freshest state.
+        RunSnapshot()
+        return
+    end
     if event == "PLAYER_ENTERING_WORLD" then
         if C_Timer and type(C_Timer.After) == "function" then
             C_Timer.After(3, function()
-                if SnapshotCharacter() then BroadcastPartyOnly(false) end
+                if RunSnapshot() then BroadcastPartyOnly(false) end
             end)
         else
-            if SnapshotCharacter() then BroadcastPartyOnly(false) end
+            if RunSnapshot() then BroadcastPartyOnly(false) end
         end
         return
     end
@@ -771,7 +1308,7 @@ SlashCmdList["SQUADSYNC"] = function(input)
     if cmd == "on" then
         ForeverSquadSyncAccountDB.syncEnabled = true
         print("|cff00ff00[ForeverSquadSync]|r Party/Raid sync ACTIVADO (opt-in, 1 paquete <=240B solo en Party/Raid).")
-        if SnapshotCharacter() then BroadcastPartyOnly(true) end
+        if RunSnapshot() then BroadcastPartyOnly(true) end
         return
     end
 
@@ -790,7 +1327,7 @@ SlashCmdList["SQUADSYNC"] = function(input)
 
     if cmd == "clear" then
         ForeverSquadSyncAccountDB.peers = {}
-        SnapshotCharacter()
+        RunSnapshot()
         print("|cff00ff00[ForeverSquadSync]|r Cache de peers limpiado.")
         return
     end
@@ -799,7 +1336,7 @@ SlashCmdList["SQUADSYNC"] = function(input)
         PrunePeers()
         local count = 0
         for _ in pairs(ForeverSquadSyncAccountDB.peers) do count = count + 1 end
-        print(string.format("|cff00ff00[ForeverSquadSync v2.1]|r Sync: %s | Tag: %s | Peers: %d",
+        print(string.format("|cff00ff00[ForeverSquadSync v" .. ADDON_VERSION .. "]|r Sync: %s | Tag: %s | Peers: %d",
             ForeverSquadSyncAccountDB.syncEnabled and "ON (Party/Raid)" or "OFF (local)",
             ForeverSquadSyncAccountDB.squadTag ~= "" and ForeverSquadSyncAccountDB.squadTag or "(ninguno)",
             count))
@@ -811,10 +1348,13 @@ SlashCmdList["SQUADSYNC"] = function(input)
         return
     end
 
-    local snapOk = SnapshotCharacter()
+    local snapOk = RunSnapshot()
     local sentOk, reason = BroadcastPartyOnly(true)
     local qCount = ForeverSquadSyncDB and ForeverSquadSyncDB.quests and #ForeverSquadSyncDB.quests or 0
     local sCount = ForeverSquadSyncDB and ForeverSquadSyncDB.skills and #ForeverSquadSyncDB.skills or 0
-    print(string.format("|cff00ff00[ForeverSquadSync v2.1]|r Snapshot: %s (quests: %d, skills: %d) | Party sync: %s (%s). Haz |cffffff00/reload|r para grabar en disco.",
+    if lastSnapshotError then
+        print("|cffff4040[ForeverSquadSync v" .. ADDON_VERSION .. "] Snapshot error:|r " .. lastSnapshotError)
+    end
+    print(string.format("|cff00ff00[ForeverSquadSync v" .. ADDON_VERSION .. "]|r Snapshot: %s (quests: %d, skills: %d) | Party sync: %s (%s). Haz |cffffff00/reload|r para grabar en disco.",
         snapOk and "OK" or "WAIT", qCount, sCount, sentOk and "ENVIADO" or "NO ENVIADO", tostring(reason)))
 end

@@ -19,6 +19,8 @@ COMMON_WOW_PATHS = [
     Path(r"D:\Games\World of Warcraft\_forever_"),
     Path(r"E:\World of Warcraft\_forever_"),
     Path("/Applications/World of Warcraft/_forever_"),
+    Path.home() / "Applications" / "World of Warcraft" / "_forever_",
+    Path("/Users/Shared/World of Warcraft/_forever_"),
     Path.home() / "Games" / "World of Warcraft" / "_forever_",
 ]
 

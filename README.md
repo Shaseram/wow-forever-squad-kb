@@ -29,11 +29,15 @@ python scripts/setup.py
 # 2. Pull the latest official Blizzard hotfixes, Blue Posts, and SixtySim Phase 1 meta
 python scripts/sync_hotfixes.py
 python scripts/sync_sixtysim.py
+
+# 3. (Optional) Download ForeverDB's data files for offline talent/spell/gear lookups (no in-game addon)
+python scripts/sync_foreverdb_data.py
 ```
 
 ### In-Game Squad Setup (Opt-In, Party/Raid Only)
 1. Enable **`ForeverSquadSync`** in your WoW AddOns menu and enter the world.
    - **By default, it runs 100% offline locally** (exports your own stats, gear, talents, professions, and quests to `SavedVariables` with zero addon network traffic).
+   - Since v2.3 it also records, locally only: currencies (e.g. Merchant's Favor), reputations, active buffs, rested XP, map position, completed quest IDs, combat ratings, gear durability and item stats, macros, action bars, PvP rank, and `/played` totals (type `/played` once). Opening a profession window records its recipes; opening a trainer records its services. None of this is ever sent to other players.
 2. *(Optional)* To share coordination metadata (level, class, race, zone, spec, professions, main/offhand) with friends while grouped in **Party/Raid**, run once in-game:
    ```text
    /squadsync on
@@ -59,5 +63,6 @@ python scripts/sync_sixtysim.py
 | [scripts/sync_character.py](scripts/sync_character.py) | Syncs `local/character.md` (gitignored) & `roster/squad.md` |
 | [scripts/sync_hotfixes.py](scripts/sync_hotfixes.py) | Pulls official Blizzard rolling hotfixes + official Forum Blue Posts JSON |
 | [scripts/sync_sixtysim.py](scripts/sync_sixtysim.py) | Pulls live Phase 1 DPS/Tank/Race sims from `sixtysim.com` |
-| [scripts/query_forever_db.py](scripts/query_forever_db.py) | Instant local search across installed `ForeverDungeonJournal`, `SkillUpForever` & `QuestieDB` |
+| [scripts/query_forever_db.py](scripts/query_forever_db.py) | Instant local search across installed `ForeverDungeonJournal`, `SkillUpForever` & `QuestieDB`, plus ForeverDB data in `local/foreverdb/` (`--db foreverdb`) |
+| [scripts/sync_foreverdb_data.py](scripts/sync_foreverdb_data.py) | Downloads ForeverDB's addon data files (SHA-256 verified) into `local/foreverdb/` without installing the addon |
 | [scripts/check_ah_prices.py](scripts/check_ah_prices.py) | Reads live realm Auction House prices from local `Auctionator.lua` |
